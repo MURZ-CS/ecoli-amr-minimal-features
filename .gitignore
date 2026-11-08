@@ -218,3 +218,9 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# large raw data (download link goes in README)
+data/raw/
+*.vcf
+*.vcf.gz
+*.zip
