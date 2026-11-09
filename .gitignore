@@ -224,3 +224,9 @@ data/raw/
 *.vcf
 *.vcf.gz
 *.zip
+
+data/*
+!data/.gitkeep
+!data/processed/
+
+venv/
