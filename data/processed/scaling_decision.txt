@@ -1,0 +1,4 @@
+SCALING DECISION: No scaling applied.
+Features are binary 0/1 variant presence/absence.
+Binary features are already on a common 0-1 scale.
+Logistic Regression (L1), Random Forest, XGBoost handle binary natively.
