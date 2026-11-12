@@ -6,11 +6,25 @@ Predict antibiotic resistance in *Escherichia coli* directly from its genome usi
 Lab-based antibiotic susceptibility testing is slow (culture-based, takes days). Predicting resistance from genome sequence would be much faster, but most studies feed millions of genetic variants into black-box models. Our goal: find the **minimal set of genomic features** that still gives useful predictive performance, keeping the model interpretable and cheap.
 
 ## Project phases
-| Phase | Content | Due |
-|-------|---------|-----|
-| **Phase 1** (this repo) | Data cleaning, EDA, visualizations, written insights, scaling decision. **No modeling.** | 10 Nov 2026 |
-| **Phase 2** | Train Logistic Regression (L1), Random Forest, XGBoost; compare filter/embedded/PCA feature selection; evaluate F1, precision, recall, ROC-AUC. | 28 Nov 2026 |
-| Stretch goal | External validation on another *E. coli* dataset | — |
+| Phase | Content | Due | Status |
+|-------|---------|-----|--------|
+| **Phase 1** | Data cleaning, EDA, visualizations, written insights, scaling decision. **No modeling.** | 10 Nov 2026 | ✅ Done |
+| **Phase 2** | Train Logistic Regression (L1), Random Forest, XGBoost; compare filter/embedded/PCA feature selection; evaluate F1, precision, recall, ROC-AUC. | 28 Nov 2026 | ✅ Done |
+| Stretch goal | External validation on another *E. coli* dataset | — | ⚠️ Not feasible (no external phenotype+variant dataset available) |
+
+## Phase 2 results (trimethoprim, 700 strains × 13 variants, 560 train / 140 test)
+
+| Model | F1 | Precision | Recall | ROC-AUC |
+|-------|-----|-----------|--------|---------|
+| Logistic Regression (L1) | 0.653 | 0.598 | 0.721 | 0.657 |
+| Random Forest | 0.671 | 0.628 | 0.721 | 0.684 |
+| XGBoost | 0.671 | 0.628 | 0.721 | 0.687 |
+
+**Feature selection:** Filter (chi2/MI), Embedded (L1 LR, XGB importance), PCA baseline — little improvement over all-features baseline (only 13 features). Best: PCA n=10 + XGBoost (F1 0.676) and Embedded L1 C=1.0 + RF/XGB (F1 0.676).
+
+**Top XGBoost features:** LMHECDEF_03475:50 (0.44), LMHECDEF_03475:46 (0.17), LMHECDEF_03475:374 (0.12). drfD variants show no importance.
+
+Performance is modest (weak signal, as expected from Phase 1). Details: `PHASE2_SUMMARY.md`, `data/processed/phase2_*_results.csv`.
 
 ## Dataset
 - **Source:** Arcadia Science dataset — Zenodo DOI [10.5281/zenodo.12692732](https://doi.org/10.5281/zenodo.12692732)
