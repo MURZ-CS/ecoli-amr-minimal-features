@@ -6,11 +6,11 @@ Predict antibiotic resistance in *Escherichia coli* directly from its genome usi
 Lab-based antibiotic susceptibility testing is slow (culture-based, takes days). Predicting resistance from genome sequence would be much faster, but most studies feed millions of genetic variants into black-box models. Our goal: find the **minimal set of genomic features** that still gives useful predictive performance, keeping the model interpretable and cheap.
 
 ## Project phases
-| Phase | Content | Due | Status |
-|-------|---------|-----|--------|
-| **Phase 1** | Data cleaning, EDA, visualizations, written insights, scaling decision. **No modeling.** | 10 Nov 2026 | ✅ Done |
-| **Phase 2** | Train Logistic Regression (L1), Random Forest, XGBoost; compare filter/embedded/PCA feature selection; evaluate F1, precision, recall, ROC-AUC. | 28 Nov 2026 | ✅ Done |
-| Stretch goal | External validation on another *E. coli* dataset | — | ⚠️ Not feasible (no external phenotype+variant dataset available) |
+| Phase | Content | Status |
+|-------|---------|--------|
+| **Phase 1** | Data cleaning, EDA, visualizations, written insights, scaling decision. **No modeling.** | ✅ Done |
+| **Phase 2** | Train Logistic Regression (L1), Random Forest, XGBoost; compare filter/embedded/PCA feature selection; evaluate F1, precision, recall, ROC-AUC. | ✅ Done |
+| Stretch goal | External validation on another *E. coli* dataset | ⚠️ Not feasible (no external phenotype+variant dataset available) |
 
 ## Phase 2 results (trimethoprim, 700 strains × 13 variants, 560 train / 140 test)
 
