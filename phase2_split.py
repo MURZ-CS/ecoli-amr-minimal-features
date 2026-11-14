@@ -9,8 +9,8 @@ from sklearn.preprocessing import StandardScaler
 # PHASE 2 STEP 1: Load data + stratified train/test split
 # ============================================================
 
-OUT_DIR = os.path.join("data", "processed")
-MATRIX = os.path.join(OUT_DIR, "trimethoprim_feature_matrix_clean.csv")
+MATRIX = r"data\processed\trimethoprim_feature_matrix_clean.csv"
+OUT_DIR = r"data\processed"
 os.makedirs(OUT_DIR, exist_ok=True)
 
 df = pd.read_csv(MATRIX, index_col=0)

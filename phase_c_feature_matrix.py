@@ -440,14 +440,7 @@ known_checks = {
 known_positions = {
     'LMHECDEF_04343:248': ('gyrA', 'S83L', 'C>T', 1),  # p.Ser83Leu, alt_index 1
     'LMHECDEF_04343:259': ('gyrA', 'D87N', 'G>A', 1),  # p.Asp87Asn, first ALT
-    'LMHECDEF_01124:239': ('parC', 'S80I', 'G>T', 1),  # p.Ser80Ile (position 240 is the multi-allelic p.Ser80Arg site)
-}
-
-# VCF sample column index -> strain name, restricted to ciprofloxacin-linked strains
-cipro_col_to_row = {
-    i: sra_to_name[sra]
-    for i, sra in enumerate(vcf_samples)
-    if sra_to_name.get(sra, '') in cipro_strains
+    'LMHECDEF_01124:240': ('parC', 'S80I', 'C>T', 1),  # p.Ser80Ile, alt_index 1
 }
 
 print("\nScanning VCF for known mutation strain carriers...")

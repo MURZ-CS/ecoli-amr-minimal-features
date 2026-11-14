@@ -67,10 +67,8 @@ assert sample_list == labels['strain_id'].tolist(), "Sample order mismatch"
 # ============================================================
 # Step D3-1: Variants per strain (vectorized)
 # ============================================================
-print("\n[D3-1] Variants per strain (vectorized carrier count)")
-# X stores the ALT allele index (1..n), not 0/1, so a plain row sum would add allele
-# indices. Count non-zero entries per row to get the number of variants carried.
-variants_per_strain = X.getnnz(axis=1)
+print("\n[D3-1] Variants per strain (vectorized row sum)")
+variants_per_strain = np.array(X.sum(axis=1)).flatten()  # CSR row sum
 print(f"  Computed variant counts for {len(variants_per_strain)} strains")
 print(f"    Mean: {variants_per_strain.mean():.2f}")
 print(f"    Median: {np.median(variants_per_strain):.1f}")
