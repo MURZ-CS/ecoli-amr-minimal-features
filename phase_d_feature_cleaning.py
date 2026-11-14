@@ -1,6 +1,12 @@
 """
 Phase D: Feature Cleaning and Sample QC (Phase 1 - NO modeling)
 ===============================================================
+SUPERSEDED: this monolithic script is kept for reference only and does not run to
+completion (it uses `cipro_strains` and a `variant_idx` column that are never
+defined here). Use the split scripts instead, in order:
+    phase_d1_maf_filter.py -> phase_d2_duplicates.py ->
+    phase_d3_sample_qc.py  -> phase_d4_missingness.py
+
 Works ONLY with sparse matrix (scipy.sparse). Never converts to dense.
 Uses vectorized operations - no per-column Python loops.
 VCF re-parse for missing data uses chunked pandas (C-speed).
