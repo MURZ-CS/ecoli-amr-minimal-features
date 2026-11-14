@@ -158,7 +158,7 @@ for group_id, (key, col_indices) in enumerate(col_patterns.items()):
         'protein_change': rep_pc,
         'variant_idx': rep_col_idx,
         'group_id': group_id,
-        'n_strains_carrying': len(col_indices),  # number of strains carrying this variant
+        'n_strains_carrying': int(indptr[rep_col_idx + 1] - indptr[rep_col_idx]),  # strains carrying this variant
         'n_duplicate_columns': len(col_indices),  # number of original columns merged into this one
     })
 
@@ -170,13 +170,15 @@ print(f"  Saved features_clean.csv ({len(clean_features)} rows)")
 feature_groups_rows = []
 for group_id, (key, col_indices) in enumerate(col_patterns.items()):
     rep_variant_id = features.iloc[col_indices[0]]['variant_id']
+    # every column in a group shares one carrier pattern, so use the representative's count
+    n_carriers = int(indptr[col_indices[0] + 1] - indptr[col_indices[0]])
     for col_idx in col_indices:
         vid = features.iloc[col_idx]['variant_id']
         feature_groups_rows.append({
             'variant_id': vid,
             'group_id': group_id,
             'is_representative': vid == rep_variant_id,
-            'n_strains_carrying': len(col_indices),
+            'n_strains_carrying': n_carriers,
         })
 
 feature_groups_df = pd.DataFrame(feature_groups_rows)

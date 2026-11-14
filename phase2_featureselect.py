@@ -15,8 +15,8 @@ import joblib
 # Methods: Filter (SelectKBest chi2/MI), Embedded (L1 LR, XGB imp), PCA baseline
 # ============================================================
 
-PROC = r"data\processed"
-OUT = r"data\processed"
+PROC = os.path.join("data", "processed")
+OUT = PROC
 
 X_train = np.load(os.path.join(PROC, "phase2_X_train_raw.npy"))
 X_test  = np.load(os.path.join(PROC, "phase2_X_test_raw.npy"))
@@ -26,7 +26,7 @@ y_test  = pd.read_csv(os.path.join(PROC, "phase2_y_test.csv"),
                       index_col=0)["resistant"].values
 
 feature_cols = [c for c in pd.read_csv(
-    r"data\processed\trimethoprim_feature_matrix_clean.csv", index_col=0
+    os.path.join(PROC, "trimethoprim_feature_matrix_clean.csv"), index_col=0
 ).columns if c != "resistant"]
 
 spw = (y_train == 0).sum() / (y_train == 1).sum()
