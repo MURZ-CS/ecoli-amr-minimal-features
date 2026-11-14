@@ -1,0 +1,4 @@
+step,n_variants,n_strains,reason
+Raw variants,166538,5946,Initial VCF parse (Phase C)
+MAF >= 1% + >= 10 carriers,15896,5946,MAF filtering (D1)
+Remove identical columns,15346,5946,Column deduplication (D2)
