@@ -1,5 +1,7 @@
 # AMR Label & Feature Insights (Phase 1 — Trimethoprim)
 
+>  Brief note: documentation updated a little bit.
+
 ## 1. Data source
 - **Labels:** `BVBRC_genome_amr_May31.csv` (30 MB) — 195,795 rows, 12,747 strains, 92 antibiotics
 - **Variant calls:** `resistance_output.non_silent.vcf.gz` (0.3 MB) — 144 non-silent variants in known resistance genes, 7,057 samples

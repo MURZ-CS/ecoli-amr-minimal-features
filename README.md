@@ -1,5 +1,7 @@
 # ecoli-amr-minimal-features
 
+> Brief note: documentation updated for visibility.
+
 ## Problem statement
 Predict antibiotic resistance in *Escherichia coli* directly from its genome using as few genomic features as possible.
 

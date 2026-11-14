@@ -1,5 +1,7 @@
 # Phase 2 Summary — AMR Prediction Modeling
 
+> Brief note: documentation refreshed for visibility.
+
 **Target:** trimethoprim resistance in *E. coli*  
 **Data:** 700 strains × 13 binary variant features (from Phase 1 cleaning)  
 **Split:** 560 train / 140 test (stratified, ~48.7% resistant in both)  
