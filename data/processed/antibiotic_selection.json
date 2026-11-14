@@ -1,0 +1,6 @@
+{
+  "primary": "ciprofloxacin",
+  "backup": "ampicillin",
+  "gyra_variants": 0,
+  "parc_variants": 0
+}
