@@ -1,0 +1,5 @@
+contig,start,end,strand,locus_id,feature_id,gene,product,name
+LMHECDEF_01105,1,1893,+,EBOMLEIB_01008,EBOMLEIB_01008,parE,DNA topoisomerase 4 subunit B,parE
+LMHECDEF_01124,1,2259,+,EBOMLEIB_01026,EBOMLEIB_01026,parC,DNA topoisomerase 4 subunit A,parC
+LMHECDEF_04343,1,2628,+,EBOMLEIB_03869,EBOMLEIB_03869,gyrA,DNA gyrase subunit A,gyrA
+LMHECDEF_04466,1,2415,+,EBOMLEIB_03979,EBOMLEIB_03979,gyrB,DNA gyrase subunit B,gyrB

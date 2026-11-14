@@ -1,0 +1,8 @@
+step,description,n_rows,n_strains,reason
+A1_load,Raw load of labels file,195795,12747,Initial load
+A2_standardize,Text standardization (no rows dropped),195795,12747,No rows dropped
+A3_id_check,Genome Name/ID consistency check (no rows dropped),195795,12747,No rows dropped
+A4_source_check,Label source verification (no rows dropped),195795,12747,No rows dropped
+A5_missing_split,Separated missing-phenotype rows,95178,8804,Kept only rows with phenotype
+A6_phenotype_map,Phenotype mapping + Intermediate drop,93119,8803,Dropped 2059 Intermediate rows
+A7_conflict_resolve,Majority vote conflict resolution,88368,8803,Dropped 41 tied pairs

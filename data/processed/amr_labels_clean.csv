@@ -74860,12 +74860,14 @@ Escherichia coli strain AMC_114,amoxicillin/clavulanic acid,Resistant
 Escherichia coli strain AMC_114,ampicillin,Resistant
 Escherichia coli strain AMC_115,amoxicillin/clavulanic acid,Susceptible
 Escherichia coli strain AMC_115,ampicillin,Susceptible
+Escherichia coli strain AMC_116,amoxicillin,Resistant
 Escherichia coli strain AMC_116,amoxicillin/clavulanic acid,Resistant
 Escherichia coli strain AMC_116,ampicillin,Resistant
 Escherichia coli strain AMC_117,amoxicillin/clavulanic acid,Susceptible
 Escherichia coli strain AMC_117,ampicillin,Susceptible
 Escherichia coli strain AMC_118,amoxicillin/clavulanic acid,Susceptible
 Escherichia coli strain AMC_118,ampicillin,Susceptible
+Escherichia coli strain AMC_119,amoxicillin,Susceptible
 Escherichia coli strain AMC_119,amoxicillin/clavulanic acid,Resistant
 Escherichia coli strain AMC_119,ampicillin,Resistant
 Escherichia coli strain AMC_12,amoxicillin/clavulanic acid,Susceptible
@@ -74876,8 +74878,10 @@ Escherichia coli strain AMC_121,amoxicillin/clavulanic acid,Resistant
 Escherichia coli strain AMC_121,ampicillin,Resistant
 Escherichia coli strain AMC_122,amoxicillin/clavulanic acid,Susceptible
 Escherichia coli strain AMC_122,ampicillin,Susceptible
+Escherichia coli strain AMC_123,amoxicillin,Resistant
 Escherichia coli strain AMC_123,amoxicillin/clavulanic acid,Resistant
 Escherichia coli strain AMC_123,ampicillin,Resistant
+Escherichia coli strain AMC_124,amoxicillin,Resistant
 Escherichia coli strain AMC_124,amoxicillin/clavulanic acid,Resistant
 Escherichia coli strain AMC_124,ampicillin,Resistant
 Escherichia coli strain AMC_125,amoxicillin/clavulanic acid,Susceptible
@@ -74917,6 +74921,7 @@ Escherichia coli strain AMC_14,ampicillin,Susceptible
 Escherichia coli strain AMC_140,amoxicillin,Susceptible
 Escherichia coli strain AMC_140,amoxicillin/clavulanic acid,Susceptible
 Escherichia coli strain AMC_140,ampicillin,Susceptible
+Escherichia coli strain AMC_141,amoxicillin,Susceptible
 Escherichia coli strain AMC_141,amoxicillin/clavulanic acid,Susceptible
 Escherichia coli strain AMC_141,ampicillin,Resistant
 Escherichia coli strain AMC_142,amoxicillin/clavulanic acid,Susceptible
@@ -74960,6 +74965,7 @@ Escherichia coli strain AMC_157,ampicillin,Resistant
 Escherichia coli strain AMC_158,amoxicillin,Resistant
 Escherichia coli strain AMC_158,amoxicillin/clavulanic acid,Resistant
 Escherichia coli strain AMC_158,ampicillin,Resistant
+Escherichia coli strain AMC_159,amoxicillin,Susceptible
 Escherichia coli strain AMC_159,amoxicillin/clavulanic acid,Susceptible
 Escherichia coli strain AMC_159,ampicillin,Resistant
 Escherichia coli strain AMC_16,amoxicillin/clavulanic acid,Resistant
@@ -74981,6 +74987,7 @@ Escherichia coli strain AMC_166,ampicillin,Susceptible
 Escherichia coli strain AMC_167,amoxicillin,Resistant
 Escherichia coli strain AMC_167,amoxicillin/clavulanic acid,Resistant
 Escherichia coli strain AMC_167,ampicillin,Resistant
+Escherichia coli strain AMC_168,amoxicillin,Susceptible
 Escherichia coli strain AMC_168,amoxicillin/clavulanic acid,Susceptible
 Escherichia coli strain AMC_168,ampicillin,Resistant
 Escherichia coli strain AMC_169,amoxicillin,Susceptible
@@ -74992,14 +74999,18 @@ Escherichia coli strain AMC_170,amoxicillin/clavulanic acid,Susceptible
 Escherichia coli strain AMC_170,ampicillin,Susceptible
 Escherichia coli strain AMC_171,amoxicillin/clavulanic acid,Resistant
 Escherichia coli strain AMC_171,ampicillin,Resistant
+Escherichia coli strain AMC_172,amoxicillin,Susceptible
 Escherichia coli strain AMC_172,amoxicillin/clavulanic acid,Susceptible
 Escherichia coli strain AMC_172,ampicillin,Resistant
 Escherichia coli strain AMC_173,amoxicillin/clavulanic acid,Susceptible
 Escherichia coli strain AMC_173,ampicillin,Resistant
+Escherichia coli strain AMC_174,amoxicillin,Resistant
 Escherichia coli strain AMC_174,amoxicillin/clavulanic acid,Resistant
 Escherichia coli strain AMC_174,ampicillin,Resistant
+Escherichia coli strain AMC_175,amoxicillin,Susceptible
 Escherichia coli strain AMC_175,amoxicillin/clavulanic acid,Susceptible
 Escherichia coli strain AMC_175,ampicillin,Resistant
+Escherichia coli strain AMC_176,amoxicillin,Susceptible
 Escherichia coli strain AMC_176,amoxicillin/clavulanic acid,Susceptible
 Escherichia coli strain AMC_176,ampicillin,Resistant
 Escherichia coli strain AMC_177,amoxicillin/clavulanic acid,Susceptible
@@ -75035,10 +75046,13 @@ Escherichia coli strain AMC_19,amoxicillin/clavulanic acid,Resistant
 Escherichia coli strain AMC_19,ampicillin,Resistant
 Escherichia coli strain AMC_190,amoxicillin/clavulanic acid,Susceptible
 Escherichia coli strain AMC_190,ampicillin,Susceptible
+Escherichia coli strain AMC_191,amoxicillin,Resistant
 Escherichia coli strain AMC_191,amoxicillin/clavulanic acid,Resistant
 Escherichia coli strain AMC_191,ampicillin,Resistant
+Escherichia coli strain AMC_192,amoxicillin,Susceptible
 Escherichia coli strain AMC_192,amoxicillin/clavulanic acid,Susceptible
 Escherichia coli strain AMC_192,ampicillin,Resistant
+Escherichia coli strain AMC_193,amoxicillin,Resistant
 Escherichia coli strain AMC_193,amoxicillin/clavulanic acid,Resistant
 Escherichia coli strain AMC_193,ampicillin,Resistant
 Escherichia coli strain AMC_194,amoxicillin/clavulanic acid,Susceptible
@@ -75060,6 +75074,7 @@ Escherichia coli strain AMC_20,amoxicillin/clavulanic acid,Susceptible
 Escherichia coli strain AMC_20,ampicillin,Susceptible
 Escherichia coli strain AMC_200,amoxicillin/clavulanic acid,Susceptible
 Escherichia coli strain AMC_200,ampicillin,Susceptible
+Escherichia coli strain AMC_201,amoxicillin,Susceptible
 Escherichia coli strain AMC_201,amoxicillin/clavulanic acid,Susceptible
 Escherichia coli strain AMC_201,ampicillin,Resistant
 Escherichia coli strain AMC_202,amoxicillin/clavulanic acid,Susceptible
@@ -75068,6 +75083,7 @@ Escherichia coli strain AMC_203,amoxicillin/clavulanic acid,Resistant
 Escherichia coli strain AMC_203,ampicillin,Resistant
 Escherichia coli strain AMC_204,amoxicillin/clavulanic acid,Resistant
 Escherichia coli strain AMC_204,ampicillin,Resistant
+Escherichia coli strain AMC_205,amoxicillin,Susceptible
 Escherichia coli strain AMC_205,amoxicillin/clavulanic acid,Susceptible
 Escherichia coli strain AMC_205,ampicillin,Resistant
 Escherichia coli strain AMC_206,amoxicillin/clavulanic acid,Susceptible
@@ -75078,6 +75094,7 @@ Escherichia coli strain AMC_207,ampicillin,Susceptible
 Escherichia coli strain AMC_208,amoxicillin,Susceptible
 Escherichia coli strain AMC_208,amoxicillin/clavulanic acid,Susceptible
 Escherichia coli strain AMC_208,ampicillin,Susceptible
+Escherichia coli strain AMC_210,amoxicillin,Susceptible
 Escherichia coli strain AMC_210,amoxicillin/clavulanic acid,Susceptible
 Escherichia coli strain AMC_210,ampicillin,Resistant
 Escherichia coli strain AMC_211,amoxicillin/clavulanic acid,Resistant
@@ -75104,8 +75121,10 @@ Escherichia coli strain AMC_220,amoxicillin/clavulanic acid,Resistant
 Escherichia coli strain AMC_220,ampicillin,Resistant
 Escherichia coli strain AMC_221,amoxicillin/clavulanic acid,Susceptible
 Escherichia coli strain AMC_221,ampicillin,Susceptible
+Escherichia coli strain AMC_222,amoxicillin,Susceptible
 Escherichia coli strain AMC_222,amoxicillin/clavulanic acid,Susceptible
 Escherichia coli strain AMC_222,ampicillin,Resistant
+Escherichia coli strain AMC_223,amoxicillin,Susceptible
 Escherichia coli strain AMC_223,amoxicillin/clavulanic acid,Susceptible
 Escherichia coli strain AMC_223,ampicillin,Resistant
 Escherichia coli strain AMC_224,amoxicillin/clavulanic acid,Susceptible
@@ -75252,6 +75271,7 @@ Escherichia coli strain AMC_282,amoxicillin/clavulanic acid,Susceptible
 Escherichia coli strain AMC_282,ampicillin,Susceptible
 Escherichia coli strain AMC_283,amoxicillin/clavulanic acid,Resistant
 Escherichia coli strain AMC_283,ampicillin,Resistant
+Escherichia coli strain AMC_284,amoxicillin,Susceptible
 Escherichia coli strain AMC_284,amoxicillin/clavulanic acid,Resistant
 Escherichia coli strain AMC_284,ampicillin,Resistant
 Escherichia coli strain AMC_285,amoxicillin/clavulanic acid,Susceptible
@@ -75272,6 +75292,7 @@ Escherichia coli strain AMC_290,amoxicillin/clavulanic acid,Susceptible
 Escherichia coli strain AMC_290,ampicillin,Susceptible
 Escherichia coli strain AMC_291,amoxicillin/clavulanic acid,Resistant
 Escherichia coli strain AMC_291,ampicillin,Susceptible
+Escherichia coli strain AMC_292,amoxicillin,Susceptible
 Escherichia coli strain AMC_292,amoxicillin/clavulanic acid,Susceptible
 Escherichia coli strain AMC_292,ampicillin,Resistant
 Escherichia coli strain AMC_293,amoxicillin/clavulanic acid,Susceptible
@@ -75287,6 +75308,7 @@ Escherichia coli strain AMC_297,amoxicillin/clavulanic acid,Resistant
 Escherichia coli strain AMC_297,ampicillin,Resistant
 Escherichia coli strain AMC_298,amoxicillin/clavulanic acid,Susceptible
 Escherichia coli strain AMC_298,ampicillin,Susceptible
+Escherichia coli strain AMC_299,amoxicillin,Resistant
 Escherichia coli strain AMC_299,amoxicillin/clavulanic acid,Resistant
 Escherichia coli strain AMC_299,ampicillin,Resistant
 Escherichia coli strain AMC_30,amoxicillin/clavulanic acid,Resistant
@@ -75331,14 +75353,17 @@ Escherichia coli strain AMC_314,ampicillin,Susceptible
 Escherichia coli strain AMC_315,amoxicillin,Resistant
 Escherichia coli strain AMC_315,amoxicillin/clavulanic acid,Resistant
 Escherichia coli strain AMC_315,ampicillin,Resistant
+Escherichia coli strain AMC_316,amoxicillin,Susceptible
 Escherichia coli strain AMC_316,amoxicillin/clavulanic acid,Susceptible
 Escherichia coli strain AMC_316,ampicillin,Resistant
 Escherichia coli strain AMC_317,amoxicillin/clavulanic acid,Resistant
 Escherichia coli strain AMC_317,ampicillin,Resistant
+Escherichia coli strain AMC_318,amoxicillin,Susceptible
 Escherichia coli strain AMC_318,amoxicillin/clavulanic acid,Resistant
 Escherichia coli strain AMC_318,ampicillin,Resistant
 Escherichia coli strain AMC_319,amoxicillin/clavulanic acid,Susceptible
 Escherichia coli strain AMC_319,ampicillin,Susceptible
+Escherichia coli strain AMC_32,amoxicillin,Susceptible
 Escherichia coli strain AMC_32,amoxicillin/clavulanic acid,Resistant
 Escherichia coli strain AMC_32,ampicillin,Resistant
 Escherichia coli strain AMC_320,amoxicillin/clavulanic acid,Susceptible
@@ -75408,6 +75433,7 @@ Escherichia coli strain AMC_349,amoxicillin/clavulanic acid,Susceptible
 Escherichia coli strain AMC_349,ampicillin,Susceptible
 Escherichia coli strain AMC_35,amoxicillin/clavulanic acid,Susceptible
 Escherichia coli strain AMC_35,ampicillin,Susceptible
+Escherichia coli strain AMC_350,amoxicillin,Susceptible
 Escherichia coli strain AMC_350,amoxicillin/clavulanic acid,Susceptible
 Escherichia coli strain AMC_350,ampicillin,Resistant
 Escherichia coli strain AMC_351,amoxicillin/clavulanic acid,Resistant
@@ -75430,6 +75456,7 @@ Escherichia coli strain AMC_358,amoxicillin/clavulanic acid,Resistant
 Escherichia coli strain AMC_358,ampicillin,Resistant
 Escherichia coli strain AMC_359,amoxicillin/clavulanic acid,Susceptible
 Escherichia coli strain AMC_359,ampicillin,Resistant
+Escherichia coli strain AMC_36,amoxicillin,Susceptible
 Escherichia coli strain AMC_36,amoxicillin/clavulanic acid,Susceptible
 Escherichia coli strain AMC_36,ampicillin,Resistant
 Escherichia coli strain AMC_360,amoxicillin/clavulanic acid,Susceptible
@@ -75471,6 +75498,7 @@ Escherichia coli strain AMC_379,amoxicillin/clavulanic acid,Resistant
 Escherichia coli strain AMC_379,ampicillin,Resistant
 Escherichia coli strain AMC_38,amoxicillin/clavulanic acid,Susceptible
 Escherichia coli strain AMC_38,ampicillin,Susceptible
+Escherichia coli strain AMC_380,amoxicillin,Susceptible
 Escherichia coli strain AMC_380,amoxicillin/clavulanic acid,Susceptible
 Escherichia coli strain AMC_380,ampicillin,Resistant
 Escherichia coli strain AMC_381,amoxicillin,Resistant
@@ -75496,6 +75524,7 @@ Escherichia coli strain AMC_39,amoxicillin/clavulanic acid,Susceptible
 Escherichia coli strain AMC_39,ampicillin,Susceptible
 Escherichia coli strain AMC_390,amoxicillin/clavulanic acid,Susceptible
 Escherichia coli strain AMC_390,ampicillin,Susceptible
+Escherichia coli strain AMC_391,amoxicillin,Resistant
 Escherichia coli strain AMC_391,amoxicillin/clavulanic acid,Resistant
 Escherichia coli strain AMC_391,ampicillin,Resistant
 Escherichia coli strain AMC_392,amoxicillin,Resistant
@@ -75526,6 +75555,7 @@ Escherichia coli strain AMC_401,amoxicillin/clavulanic acid,Susceptible
 Escherichia coli strain AMC_401,ampicillin,Resistant
 Escherichia coli strain AMC_402,amoxicillin/clavulanic acid,Susceptible
 Escherichia coli strain AMC_402,ampicillin,Susceptible
+Escherichia coli strain AMC_403,amoxicillin,Susceptible
 Escherichia coli strain AMC_403,amoxicillin/clavulanic acid,Susceptible
 Escherichia coli strain AMC_403,ampicillin,Resistant
 Escherichia coli strain AMC_404,amoxicillin/clavulanic acid,Susceptible
@@ -75539,6 +75569,7 @@ Escherichia coli strain AMC_407,amoxicillin/clavulanic acid,Susceptible
 Escherichia coli strain AMC_407,ampicillin,Susceptible
 Escherichia coli strain AMC_408,amoxicillin/clavulanic acid,Susceptible
 Escherichia coli strain AMC_408,ampicillin,Resistant
+Escherichia coli strain AMC_409,amoxicillin,Resistant
 Escherichia coli strain AMC_409,amoxicillin/clavulanic acid,Resistant
 Escherichia coli strain AMC_409,ampicillin,Resistant
 Escherichia coli strain AMC_41,amoxicillin/clavulanic acid,Susceptible
@@ -75567,6 +75598,7 @@ Escherichia coli strain AMC_419,amoxicillin/clavulanic acid,Susceptible
 Escherichia coli strain AMC_419,ampicillin,Susceptible
 Escherichia coli strain AMC_42,amoxicillin/clavulanic acid,Susceptible
 Escherichia coli strain AMC_42,ampicillin,Susceptible
+Escherichia coli strain AMC_420,amoxicillin,Susceptible
 Escherichia coli strain AMC_420,amoxicillin/clavulanic acid,Resistant
 Escherichia coli strain AMC_420,ampicillin,Resistant
 Escherichia coli strain AMC_421,amoxicillin/clavulanic acid,Susceptible
@@ -75577,6 +75609,7 @@ Escherichia coli strain AMC_423,amoxicillin/clavulanic acid,Susceptible
 Escherichia coli strain AMC_423,ampicillin,Resistant
 Escherichia coli strain AMC_424,amoxicillin/clavulanic acid,Susceptible
 Escherichia coli strain AMC_424,ampicillin,Susceptible
+Escherichia coli strain AMC_425,amoxicillin,Susceptible
 Escherichia coli strain AMC_425,amoxicillin/clavulanic acid,Susceptible
 Escherichia coli strain AMC_425,ampicillin,Resistant
 Escherichia coli strain AMC_426,amoxicillin/clavulanic acid,Susceptible
@@ -75606,16 +75639,20 @@ Escherichia coli strain AMC_435,amoxicillin/clavulanic acid,Susceptible
 Escherichia coli strain AMC_435,ampicillin,Susceptible
 Escherichia coli strain AMC_436,amoxicillin/clavulanic acid,Susceptible
 Escherichia coli strain AMC_436,ampicillin,Resistant
+Escherichia coli strain AMC_437,amoxicillin,Susceptible
 Escherichia coli strain AMC_437,amoxicillin/clavulanic acid,Susceptible
 Escherichia coli strain AMC_437,ampicillin,Resistant
 Escherichia coli strain AMC_438,amoxicillin/clavulanic acid,Susceptible
 Escherichia coli strain AMC_438,ampicillin,Susceptible
 Escherichia coli strain AMC_439,amoxicillin/clavulanic acid,Susceptible
 Escherichia coli strain AMC_439,ampicillin,Resistant
+Escherichia coli strain AMC_44,amoxicillin,Susceptible
 Escherichia coli strain AMC_44,amoxicillin/clavulanic acid,Susceptible
 Escherichia coli strain AMC_44,ampicillin,Resistant
+Escherichia coli strain AMC_440,amoxicillin,Susceptible
 Escherichia coli strain AMC_440,amoxicillin/clavulanic acid,Susceptible
 Escherichia coli strain AMC_440,ampicillin,Resistant
+Escherichia coli strain AMC_441,amoxicillin,Susceptible
 Escherichia coli strain AMC_441,amoxicillin/clavulanic acid,Susceptible
 Escherichia coli strain AMC_441,ampicillin,Resistant
 Escherichia coli strain AMC_442,amoxicillin/clavulanic acid,Resistant
@@ -75632,6 +75669,7 @@ Escherichia coli strain AMC_446,ampicillin,Susceptible
 Escherichia coli strain AMC_447,amoxicillin,Resistant
 Escherichia coli strain AMC_447,amoxicillin/clavulanic acid,Resistant
 Escherichia coli strain AMC_447,ampicillin,Resistant
+Escherichia coli strain AMC_448,amoxicillin,Resistant
 Escherichia coli strain AMC_448,amoxicillin/clavulanic acid,Resistant
 Escherichia coli strain AMC_448,ampicillin,Resistant
 Escherichia coli strain AMC_449,amoxicillin/clavulanic acid,Resistant
@@ -75651,6 +75689,7 @@ Escherichia coli strain AMC_454,amoxicillin/clavulanic acid,Susceptible
 Escherichia coli strain AMC_454,ampicillin,Susceptible
 Escherichia coli strain AMC_455,amoxicillin/clavulanic acid,Susceptible
 Escherichia coli strain AMC_455,ampicillin,Susceptible
+Escherichia coli strain AMC_456,amoxicillin,Susceptible
 Escherichia coli strain AMC_456,amoxicillin/clavulanic acid,Resistant
 Escherichia coli strain AMC_456,ampicillin,Resistant
 Escherichia coli strain AMC_457,amoxicillin/clavulanic acid,Susceptible
@@ -75672,6 +75711,7 @@ Escherichia coli strain AMC_463,amoxicillin/clavulanic acid,Susceptible
 Escherichia coli strain AMC_463,ampicillin,Susceptible
 Escherichia coli strain AMC_464,amoxicillin/clavulanic acid,Susceptible
 Escherichia coli strain AMC_464,ampicillin,Resistant
+Escherichia coli strain AMC_465,amoxicillin,Resistant
 Escherichia coli strain AMC_465,amoxicillin/clavulanic acid,Resistant
 Escherichia coli strain AMC_465,ampicillin,Resistant
 Escherichia coli strain AMC_466,amoxicillin,Susceptible
@@ -75696,8 +75736,10 @@ Escherichia coli strain AMC_473,amoxicillin/clavulanic acid,Susceptible
 Escherichia coli strain AMC_473,ampicillin,Susceptible
 Escherichia coli strain AMC_474,amoxicillin/clavulanic acid,Susceptible
 Escherichia coli strain AMC_474,ampicillin,Resistant
+Escherichia coli strain AMC_475,amoxicillin,Susceptible
 Escherichia coli strain AMC_475,amoxicillin/clavulanic acid,Susceptible
 Escherichia coli strain AMC_475,ampicillin,Resistant
+Escherichia coli strain AMC_476,amoxicillin,Susceptible
 Escherichia coli strain AMC_476,amoxicillin/clavulanic acid,Resistant
 Escherichia coli strain AMC_476,ampicillin,Resistant
 Escherichia coli strain AMC_477,amoxicillin/clavulanic acid,Susceptible
@@ -75770,6 +75812,7 @@ Escherichia coli strain AMC_503,ampicillin,Susceptible
 Escherichia coli strain AMC_504,amoxicillin,Resistant
 Escherichia coli strain AMC_504,amoxicillin/clavulanic acid,Resistant
 Escherichia coli strain AMC_504,ampicillin,Resistant
+Escherichia coli strain AMC_505,amoxicillin,Susceptible
 Escherichia coli strain AMC_505,amoxicillin/clavulanic acid,Susceptible
 Escherichia coli strain AMC_505,ampicillin,Resistant
 Escherichia coli strain AMC_506,amoxicillin/clavulanic acid,Susceptible
@@ -75781,6 +75824,7 @@ Escherichia coli strain AMC_508,amoxicillin/clavulanic acid,Resistant
 Escherichia coli strain AMC_508,ampicillin,Resistant
 Escherichia coli strain AMC_509,amoxicillin/clavulanic acid,Susceptible
 Escherichia coli strain AMC_509,ampicillin,Resistant
+Escherichia coli strain AMC_51,amoxicillin,Susceptible
 Escherichia coli strain AMC_51,amoxicillin/clavulanic acid,Susceptible
 Escherichia coli strain AMC_51,ampicillin,Resistant
 Escherichia coli strain AMC_510,amoxicillin/clavulanic acid,Resistant
@@ -75817,6 +75861,7 @@ Escherichia coli strain AMC_523,ampicillin,Susceptible
 Escherichia coli strain AMC_524,amoxicillin,Resistant
 Escherichia coli strain AMC_524,amoxicillin/clavulanic acid,Resistant
 Escherichia coli strain AMC_524,ampicillin,Resistant
+Escherichia coli strain AMC_525,amoxicillin,Susceptible
 Escherichia coli strain AMC_525,amoxicillin/clavulanic acid,Susceptible
 Escherichia coli strain AMC_525,ampicillin,Resistant
 Escherichia coli strain AMC_526,amoxicillin/clavulanic acid,Resistant
@@ -75836,8 +75881,10 @@ Escherichia coli strain AMC_531,ampicillin,Susceptible
 Escherichia coli strain AMC_532,amoxicillin,Susceptible
 Escherichia coli strain AMC_532,amoxicillin/clavulanic acid,Susceptible
 Escherichia coli strain AMC_532,ampicillin,Susceptible
+Escherichia coli strain AMC_533,amoxicillin,Resistant
 Escherichia coli strain AMC_533,amoxicillin/clavulanic acid,Resistant
 Escherichia coli strain AMC_533,ampicillin,Resistant
+Escherichia coli strain AMC_534,amoxicillin,Susceptible
 Escherichia coli strain AMC_534,amoxicillin/clavulanic acid,Susceptible
 Escherichia coli strain AMC_534,ampicillin,Resistant
 Escherichia coli strain AMC_535,amoxicillin/clavulanic acid,Resistant
@@ -75881,12 +75928,16 @@ Escherichia coli strain AMC_55,amoxicillin/clavulanic acid,Susceptible
 Escherichia coli strain AMC_55,ampicillin,Susceptible
 Escherichia coli strain AMC_550,amoxicillin/clavulanic acid,Resistant
 Escherichia coli strain AMC_550,ampicillin,Resistant
+Escherichia coli strain AMC_551,amoxicillin,Resistant
 Escherichia coli strain AMC_551,amoxicillin/clavulanic acid,Resistant
 Escherichia coli strain AMC_551,ampicillin,Resistant
+Escherichia coli strain AMC_552,amoxicillin,Susceptible
 Escherichia coli strain AMC_552,amoxicillin/clavulanic acid,Susceptible
 Escherichia coli strain AMC_552,ampicillin,Resistant
+Escherichia coli strain AMC_553,amoxicillin,Susceptible
 Escherichia coli strain AMC_553,amoxicillin/clavulanic acid,Susceptible
 Escherichia coli strain AMC_553,ampicillin,Resistant
+Escherichia coli strain AMC_554,amoxicillin,Susceptible
 Escherichia coli strain AMC_554,amoxicillin/clavulanic acid,Susceptible
 Escherichia coli strain AMC_554,ampicillin,Resistant
 Escherichia coli strain AMC_555,amoxicillin/clavulanic acid,Susceptible
@@ -75973,8 +76024,10 @@ Escherichia coli strain AMC_589,amoxicillin/clavulanic acid,Susceptible
 Escherichia coli strain AMC_589,ampicillin,Susceptible
 Escherichia coli strain AMC_59,amoxicillin/clavulanic acid,Susceptible
 Escherichia coli strain AMC_59,ampicillin,Susceptible
+Escherichia coli strain AMC_590,amoxicillin,Resistant
 Escherichia coli strain AMC_590,amoxicillin/clavulanic acid,Resistant
 Escherichia coli strain AMC_590,ampicillin,Resistant
+Escherichia coli strain AMC_591,amoxicillin,Susceptible
 Escherichia coli strain AMC_591,amoxicillin/clavulanic acid,Susceptible
 Escherichia coli strain AMC_591,ampicillin,Resistant
 Escherichia coli strain AMC_592,amoxicillin/clavulanic acid,Susceptible
@@ -75984,6 +76037,7 @@ Escherichia coli strain AMC_593,amoxicillin/clavulanic acid,Susceptible
 Escherichia coli strain AMC_593,ampicillin,Susceptible
 Escherichia coli strain AMC_594,amoxicillin/clavulanic acid,Resistant
 Escherichia coli strain AMC_594,ampicillin,Resistant
+Escherichia coli strain AMC_595,amoxicillin,Susceptible
 Escherichia coli strain AMC_595,amoxicillin/clavulanic acid,Susceptible
 Escherichia coli strain AMC_595,ampicillin,Resistant
 Escherichia coli strain AMC_596,amoxicillin/clavulanic acid,Susceptible
@@ -75994,6 +76048,7 @@ Escherichia coli strain AMC_598,amoxicillin/clavulanic acid,Resistant
 Escherichia coli strain AMC_598,ampicillin,Resistant
 Escherichia coli strain AMC_599,amoxicillin/clavulanic acid,Susceptible
 Escherichia coli strain AMC_599,ampicillin,Susceptible
+Escherichia coli strain AMC_6,amoxicillin,Susceptible
 Escherichia coli strain AMC_6,amoxicillin/clavulanic acid,Susceptible
 Escherichia coli strain AMC_6,ampicillin,Resistant
 Escherichia coli strain AMC_60,amoxicillin/clavulanic acid,Susceptible
@@ -76007,6 +76062,7 @@ Escherichia coli strain AMC_602,ampicillin,Susceptible
 Escherichia coli strain AMC_603,amoxicillin,Resistant
 Escherichia coli strain AMC_603,amoxicillin/clavulanic acid,Resistant
 Escherichia coli strain AMC_603,ampicillin,Resistant
+Escherichia coli strain AMC_604,amoxicillin,Susceptible
 Escherichia coli strain AMC_604,amoxicillin/clavulanic acid,Susceptible
 Escherichia coli strain AMC_604,ampicillin,Resistant
 Escherichia coli strain AMC_605,amoxicillin/clavulanic acid,Resistant
@@ -76024,10 +76080,12 @@ Escherichia coli strain AMC_609,ampicillin,Resistant
 Escherichia coli strain AMC_61,amoxicillin,Resistant
 Escherichia coli strain AMC_61,amoxicillin/clavulanic acid,Resistant
 Escherichia coli strain AMC_61,ampicillin,Resistant
+Escherichia coli strain AMC_610,amoxicillin,Susceptible
 Escherichia coli strain AMC_610,amoxicillin/clavulanic acid,Susceptible
 Escherichia coli strain AMC_610,ampicillin,Resistant
 Escherichia coli strain AMC_611,amoxicillin/clavulanic acid,Susceptible
 Escherichia coli strain AMC_611,ampicillin,Resistant
+Escherichia coli strain AMC_612,amoxicillin,Susceptible
 Escherichia coli strain AMC_612,amoxicillin/clavulanic acid,Resistant
 Escherichia coli strain AMC_612,ampicillin,Resistant
 Escherichia coli strain AMC_613,amoxicillin/clavulanic acid,Resistant
@@ -76039,6 +76097,7 @@ Escherichia coli strain AMC_615,amoxicillin/clavulanic acid,Resistant
 Escherichia coli strain AMC_615,ampicillin,Resistant
 Escherichia coli strain AMC_616,amoxicillin/clavulanic acid,Susceptible
 Escherichia coli strain AMC_616,ampicillin,Susceptible
+Escherichia coli strain AMC_617,amoxicillin,Susceptible
 Escherichia coli strain AMC_617,amoxicillin/clavulanic acid,Susceptible
 Escherichia coli strain AMC_617,ampicillin,Resistant
 Escherichia coli strain AMC_618,amoxicillin/clavulanic acid,Susceptible
@@ -76056,10 +76115,12 @@ Escherichia coli strain AMC_622,amoxicillin/clavulanic acid,Susceptible
 Escherichia coli strain AMC_622,ampicillin,Resistant
 Escherichia coli strain AMC_623,amoxicillin/clavulanic acid,Susceptible
 Escherichia coli strain AMC_623,ampicillin,Susceptible
+Escherichia coli strain AMC_624,amoxicillin,Susceptible
 Escherichia coli strain AMC_624,amoxicillin/clavulanic acid,Susceptible
 Escherichia coli strain AMC_624,ampicillin,Resistant
 Escherichia coli strain AMC_625,amoxicillin/clavulanic acid,Susceptible
 Escherichia coli strain AMC_625,ampicillin,Susceptible
+Escherichia coli strain AMC_626,amoxicillin,Resistant
 Escherichia coli strain AMC_626,amoxicillin/clavulanic acid,Resistant
 Escherichia coli strain AMC_626,ampicillin,Resistant
 Escherichia coli strain AMC_627,amoxicillin/clavulanic acid,Susceptible
@@ -76076,14 +76137,17 @@ Escherichia coli strain AMC_630,ampicillin,Susceptible
 Escherichia coli strain AMC_631,amoxicillin,Susceptible
 Escherichia coli strain AMC_631,amoxicillin/clavulanic acid,Susceptible
 Escherichia coli strain AMC_631,ampicillin,Susceptible
+Escherichia coli strain AMC_632,amoxicillin,Resistant
 Escherichia coli strain AMC_632,amoxicillin/clavulanic acid,Resistant
 Escherichia coli strain AMC_632,ampicillin,Resistant
 Escherichia coli strain AMC_633,amoxicillin/clavulanic acid,Susceptible
 Escherichia coli strain AMC_633,ampicillin,Resistant
 Escherichia coli strain AMC_634,amoxicillin/clavulanic acid,Resistant
 Escherichia coli strain AMC_634,ampicillin,Resistant
+Escherichia coli strain AMC_635,amoxicillin,Susceptible
 Escherichia coli strain AMC_635,amoxicillin/clavulanic acid,Susceptible
 Escherichia coli strain AMC_635,ampicillin,Resistant
+Escherichia coli strain AMC_636,amoxicillin,Resistant
 Escherichia coli strain AMC_636,amoxicillin/clavulanic acid,Resistant
 Escherichia coli strain AMC_636,ampicillin,Resistant
 Escherichia coli strain AMC_637,amoxicillin,Resistant
@@ -76105,10 +76169,12 @@ Escherichia coli strain AMC_643,amoxicillin/clavulanic acid,Susceptible
 Escherichia coli strain AMC_643,ampicillin,Susceptible
 Escherichia coli strain AMC_644,amoxicillin/clavulanic acid,Resistant
 Escherichia coli strain AMC_644,ampicillin,Resistant
+Escherichia coli strain AMC_645,amoxicillin,Resistant
 Escherichia coli strain AMC_645,amoxicillin/clavulanic acid,Resistant
 Escherichia coli strain AMC_645,ampicillin,Resistant
 Escherichia coli strain AMC_646,amoxicillin/clavulanic acid,Susceptible
 Escherichia coli strain AMC_646,ampicillin,Resistant
+Escherichia coli strain AMC_647,amoxicillin,Susceptible
 Escherichia coli strain AMC_647,amoxicillin/clavulanic acid,Resistant
 Escherichia coli strain AMC_647,ampicillin,Resistant
 Escherichia coli strain AMC_648,amoxicillin/clavulanic acid,Susceptible
@@ -76118,10 +76184,12 @@ Escherichia coli strain AMC_649,amoxicillin/clavulanic acid,Resistant
 Escherichia coli strain AMC_649,ampicillin,Resistant
 Escherichia coli strain AMC_65,amoxicillin/clavulanic acid,Susceptible
 Escherichia coli strain AMC_65,ampicillin,Susceptible
+Escherichia coli strain AMC_650,amoxicillin,Resistant
 Escherichia coli strain AMC_650,amoxicillin/clavulanic acid,Resistant
 Escherichia coli strain AMC_650,ampicillin,Resistant
 Escherichia coli strain AMC_651,amoxicillin/clavulanic acid,Susceptible
 Escherichia coli strain AMC_651,ampicillin,Resistant
+Escherichia coli strain AMC_652,amoxicillin,Susceptible
 Escherichia coli strain AMC_652,amoxicillin/clavulanic acid,Susceptible
 Escherichia coli strain AMC_652,ampicillin,Resistant
 Escherichia coli strain AMC_653,amoxicillin/clavulanic acid,Susceptible
@@ -76140,6 +76208,7 @@ Escherichia coli strain AMC_659,amoxicillin/clavulanic acid,Susceptible
 Escherichia coli strain AMC_659,ampicillin,Susceptible
 Escherichia coli strain AMC_66,amoxicillin/clavulanic acid,Susceptible
 Escherichia coli strain AMC_66,ampicillin,Susceptible
+Escherichia coli strain AMC_660,amoxicillin,Resistant
 Escherichia coli strain AMC_660,amoxicillin/clavulanic acid,Resistant
 Escherichia coli strain AMC_660,ampicillin,Resistant
 Escherichia coli strain AMC_661,amoxicillin/clavulanic acid,Susceptible
@@ -76152,6 +76221,7 @@ Escherichia coli strain AMC_664,amoxicillin/clavulanic acid,Susceptible
 Escherichia coli strain AMC_664,ampicillin,Susceptible
 Escherichia coli strain AMC_665,amoxicillin/clavulanic acid,Resistant
 Escherichia coli strain AMC_665,ampicillin,Resistant
+Escherichia coli strain AMC_666,amoxicillin,Susceptible
 Escherichia coli strain AMC_666,amoxicillin/clavulanic acid,Susceptible
 Escherichia coli strain AMC_666,ampicillin,Resistant
 Escherichia coli strain AMC_667,amoxicillin/clavulanic acid,Resistant
@@ -76163,6 +76233,7 @@ Escherichia coli strain AMC_669,amoxicillin/clavulanic acid,Resistant
 Escherichia coli strain AMC_669,ampicillin,Resistant
 Escherichia coli strain AMC_67,amoxicillin/clavulanic acid,Susceptible
 Escherichia coli strain AMC_67,ampicillin,Susceptible
+Escherichia coli strain AMC_670,amoxicillin,Susceptible
 Escherichia coli strain AMC_670,amoxicillin/clavulanic acid,Susceptible
 Escherichia coli strain AMC_670,ampicillin,Resistant
 Escherichia coli strain AMC_671,amoxicillin/clavulanic acid,Susceptible
@@ -76184,6 +76255,7 @@ Escherichia coli strain AMC_678,amoxicillin/clavulanic acid,Susceptible
 Escherichia coli strain AMC_678,ampicillin,Susceptible
 Escherichia coli strain AMC_679,amoxicillin/clavulanic acid,Resistant
 Escherichia coli strain AMC_679,ampicillin,Resistant
+Escherichia coli strain AMC_68,amoxicillin,Resistant
 Escherichia coli strain AMC_68,amoxicillin/clavulanic acid,Resistant
 Escherichia coli strain AMC_68,ampicillin,Resistant
 Escherichia coli strain AMC_680,amoxicillin/clavulanic acid,Susceptible
@@ -76191,6 +76263,7 @@ Escherichia coli strain AMC_680,ampicillin,Resistant
 Escherichia coli strain AMC_681,amoxicillin,Resistant
 Escherichia coli strain AMC_681,amoxicillin/clavulanic acid,Resistant
 Escherichia coli strain AMC_681,ampicillin,Resistant
+Escherichia coli strain AMC_682,amoxicillin,Susceptible
 Escherichia coli strain AMC_682,amoxicillin/clavulanic acid,Susceptible
 Escherichia coli strain AMC_682,ampicillin,Resistant
 Escherichia coli strain AMC_683,amoxicillin/clavulanic acid,Resistant
@@ -76200,6 +76273,7 @@ Escherichia coli strain AMC_684,amoxicillin/clavulanic acid,Susceptible
 Escherichia coli strain AMC_684,ampicillin,Resistant
 Escherichia coli strain AMC_685,amoxicillin/clavulanic acid,Susceptible
 Escherichia coli strain AMC_685,ampicillin,Susceptible
+Escherichia coli strain AMC_686,amoxicillin,Resistant
 Escherichia coli strain AMC_686,amoxicillin/clavulanic acid,Resistant
 Escherichia coli strain AMC_686,ampicillin,Resistant
 Escherichia coli strain AMC_687,amoxicillin/clavulanic acid,Susceptible
@@ -76218,6 +76292,7 @@ Escherichia coli strain AMC_691,amoxicillin/clavulanic acid,Resistant
 Escherichia coli strain AMC_691,ampicillin,Resistant
 Escherichia coli strain AMC_692,amoxicillin/clavulanic acid,Susceptible
 Escherichia coli strain AMC_692,ampicillin,Susceptible
+Escherichia coli strain AMC_693,amoxicillin,Susceptible
 Escherichia coli strain AMC_693,amoxicillin/clavulanic acid,Resistant
 Escherichia coli strain AMC_693,ampicillin,Resistant
 Escherichia coli strain AMC_694,amoxicillin/clavulanic acid,Susceptible
@@ -76228,6 +76303,7 @@ Escherichia coli strain AMC_696,amoxicillin/clavulanic acid,Susceptible
 Escherichia coli strain AMC_696,ampicillin,Susceptible
 Escherichia coli strain AMC_697,amoxicillin/clavulanic acid,Susceptible
 Escherichia coli strain AMC_697,ampicillin,Susceptible
+Escherichia coli strain AMC_698,amoxicillin,Resistant
 Escherichia coli strain AMC_698,amoxicillin/clavulanic acid,Resistant
 Escherichia coli strain AMC_698,ampicillin,Resistant
 Escherichia coli strain AMC_699,amoxicillin/clavulanic acid,Susceptible
@@ -76240,6 +76316,7 @@ Escherichia coli strain AMC_70,ampicillin,Susceptible
 Escherichia coli strain AMC_700,amoxicillin,Resistant
 Escherichia coli strain AMC_700,amoxicillin/clavulanic acid,Resistant
 Escherichia coli strain AMC_700,ampicillin,Resistant
+Escherichia coli strain AMC_701,amoxicillin,Susceptible
 Escherichia coli strain AMC_701,amoxicillin/clavulanic acid,Susceptible
 Escherichia coli strain AMC_701,ampicillin,Resistant
 Escherichia coli strain AMC_702,amoxicillin/clavulanic acid,Susceptible
@@ -76262,6 +76339,7 @@ Escherichia coli strain AMC_709,amoxicillin/clavulanic acid,Susceptible
 Escherichia coli strain AMC_709,ampicillin,Resistant
 Escherichia coli strain AMC_71,amoxicillin/clavulanic acid,Resistant
 Escherichia coli strain AMC_71,ampicillin,Resistant
+Escherichia coli strain AMC_710,amoxicillin,Susceptible
 Escherichia coli strain AMC_710,amoxicillin/clavulanic acid,Susceptible
 Escherichia coli strain AMC_710,ampicillin,Resistant
 Escherichia coli strain AMC_711,amoxicillin/clavulanic acid,Susceptible
@@ -76270,10 +76348,12 @@ Escherichia coli strain AMC_712,amoxicillin/clavulanic acid,Susceptible
 Escherichia coli strain AMC_712,ampicillin,Susceptible
 Escherichia coli strain AMC_713,amoxicillin/clavulanic acid,Susceptible
 Escherichia coli strain AMC_713,ampicillin,Susceptible
+Escherichia coli strain AMC_714,amoxicillin,Resistant
 Escherichia coli strain AMC_714,amoxicillin/clavulanic acid,Resistant
 Escherichia coli strain AMC_714,ampicillin,Resistant
 Escherichia coli strain AMC_715,amoxicillin/clavulanic acid,Susceptible
 Escherichia coli strain AMC_715,ampicillin,Susceptible
+Escherichia coli strain AMC_716,amoxicillin,Susceptible
 Escherichia coli strain AMC_716,amoxicillin/clavulanic acid,Susceptible
 Escherichia coli strain AMC_716,ampicillin,Resistant
 Escherichia coli strain AMC_717,amoxicillin/clavulanic acid,Susceptible
@@ -76293,8 +76373,10 @@ Escherichia coli strain AMC_722,amoxicillin/clavulanic acid,Resistant
 Escherichia coli strain AMC_722,ampicillin,Resistant
 Escherichia coli strain AMC_723,amoxicillin/clavulanic acid,Susceptible
 Escherichia coli strain AMC_723,ampicillin,Susceptible
+Escherichia coli strain AMC_724,amoxicillin,Susceptible
 Escherichia coli strain AMC_724,amoxicillin/clavulanic acid,Susceptible
 Escherichia coli strain AMC_724,ampicillin,Susceptible
+Escherichia coli strain AMC_725,amoxicillin,Susceptible
 Escherichia coli strain AMC_725,amoxicillin/clavulanic acid,Resistant
 Escherichia coli strain AMC_725,ampicillin,Resistant
 Escherichia coli strain AMC_726,amoxicillin/clavulanic acid,Susceptible
@@ -76326,10 +76408,12 @@ Escherichia coli strain AMC_737,amoxicillin/clavulanic acid,Susceptible
 Escherichia coli strain AMC_737,ampicillin,Resistant
 Escherichia coli strain AMC_738,amoxicillin/clavulanic acid,Susceptible
 Escherichia coli strain AMC_738,ampicillin,Resistant
+Escherichia coli strain AMC_739,amoxicillin,Resistant
 Escherichia coli strain AMC_739,amoxicillin/clavulanic acid,Resistant
 Escherichia coli strain AMC_739,ampicillin,Resistant
 Escherichia coli strain AMC_74,amoxicillin/clavulanic acid,Susceptible
 Escherichia coli strain AMC_74,ampicillin,Susceptible
+Escherichia coli strain AMC_740,amoxicillin,Susceptible
 Escherichia coli strain AMC_740,amoxicillin/clavulanic acid,Resistant
 Escherichia coli strain AMC_740,ampicillin,Resistant
 Escherichia coli strain AMC_741,amoxicillin/clavulanic acid,Susceptible
@@ -76365,6 +76449,7 @@ Escherichia coli strain AMC_754,amoxicillin/clavulanic acid,Resistant
 Escherichia coli strain AMC_754,ampicillin,Resistant
 Escherichia coli strain AMC_755,amoxicillin/clavulanic acid,Resistant
 Escherichia coli strain AMC_755,ampicillin,Resistant
+Escherichia coli strain AMC_756,amoxicillin,Susceptible
 Escherichia coli strain AMC_756,amoxicillin/clavulanic acid,Resistant
 Escherichia coli strain AMC_756,ampicillin,Resistant
 Escherichia coli strain AMC_757,amoxicillin/clavulanic acid,Susceptible
@@ -76405,10 +76490,12 @@ Escherichia coli strain AMC_770,amoxicillin/clavulanic acid,Susceptible
 Escherichia coli strain AMC_770,ampicillin,Susceptible
 Escherichia coli strain AMC_771,amoxicillin/clavulanic acid,Susceptible
 Escherichia coli strain AMC_771,ampicillin,Susceptible
+Escherichia coli strain AMC_772,amoxicillin,Resistant
 Escherichia coli strain AMC_772,amoxicillin/clavulanic acid,Resistant
 Escherichia coli strain AMC_772,ampicillin,Resistant
 Escherichia coli strain AMC_773,amoxicillin/clavulanic acid,Susceptible
 Escherichia coli strain AMC_773,ampicillin,Susceptible
+Escherichia coli strain AMC_774,amoxicillin,Susceptible
 Escherichia coli strain AMC_774,amoxicillin/clavulanic acid,Resistant
 Escherichia coli strain AMC_774,ampicillin,Resistant
 Escherichia coli strain AMC_775,amoxicillin,Resistant
@@ -76457,12 +76544,14 @@ Escherichia coli strain AMC_791,amoxicillin/clavulanic acid,Susceptible
 Escherichia coli strain AMC_791,ampicillin,Susceptible
 Escherichia coli strain AMC_792,amoxicillin/clavulanic acid,Susceptible
 Escherichia coli strain AMC_792,ampicillin,Susceptible
+Escherichia coli strain AMC_793,amoxicillin,Susceptible
 Escherichia coli strain AMC_793,amoxicillin/clavulanic acid,Susceptible
 Escherichia coli strain AMC_793,ampicillin,Resistant
 Escherichia coli strain AMC_794,amoxicillin/clavulanic acid,Susceptible
 Escherichia coli strain AMC_794,ampicillin,Susceptible
 Escherichia coli strain AMC_795,amoxicillin/clavulanic acid,Susceptible
 Escherichia coli strain AMC_795,ampicillin,Susceptible
+Escherichia coli strain AMC_796,amoxicillin,Resistant
 Escherichia coli strain AMC_796,amoxicillin/clavulanic acid,Resistant
 Escherichia coli strain AMC_796,ampicillin,Resistant
 Escherichia coli strain AMC_797,amoxicillin/clavulanic acid,Resistant
@@ -76509,10 +76598,12 @@ Escherichia coli strain AMC_812,amoxicillin/clavulanic acid,Resistant
 Escherichia coli strain AMC_812,ampicillin,Resistant
 Escherichia coli strain AMC_813,amoxicillin/clavulanic acid,Susceptible
 Escherichia coli strain AMC_813,ampicillin,Resistant
+Escherichia coli strain AMC_814,amoxicillin,Resistant
 Escherichia coli strain AMC_814,amoxicillin/clavulanic acid,Resistant
 Escherichia coli strain AMC_814,ampicillin,Resistant
 Escherichia coli strain AMC_815,amoxicillin/clavulanic acid,Susceptible
 Escherichia coli strain AMC_815,ampicillin,Susceptible
+Escherichia coli strain AMC_816,amoxicillin,Resistant
 Escherichia coli strain AMC_816,amoxicillin/clavulanic acid,Resistant
 Escherichia coli strain AMC_816,ampicillin,Resistant
 Escherichia coli strain AMC_817,amoxicillin/clavulanic acid,Susceptible
@@ -76524,6 +76615,7 @@ Escherichia coli strain AMC_83,amoxicillin/clavulanic acid,Resistant
 Escherichia coli strain AMC_83,ampicillin,Resistant
 Escherichia coli strain AMC_84,amoxicillin/clavulanic acid,Resistant
 Escherichia coli strain AMC_84,ampicillin,Susceptible
+Escherichia coli strain AMC_843,amoxicillin,Susceptible
 Escherichia coli strain AMC_843,amoxicillin/clavulanic acid,Susceptible
 Escherichia coli strain AMC_843,ampicillin,Resistant
 Escherichia coli strain AMC_844,amoxicillin/clavulanic acid,Resistant
@@ -76536,6 +76628,7 @@ Escherichia coli strain AMC_847,amoxicillin/clavulanic acid,Susceptible
 Escherichia coli strain AMC_847,ampicillin,Resistant
 Escherichia coli strain AMC_85,amoxicillin/clavulanic acid,Susceptible
 Escherichia coli strain AMC_85,ampicillin,Susceptible
+Escherichia coli strain AMC_850,amoxicillin,Susceptible
 Escherichia coli strain AMC_850,amoxicillin/clavulanic acid,Susceptible
 Escherichia coli strain AMC_850,ampicillin,Resistant
 Escherichia coli strain AMC_86,amoxicillin,Resistant
@@ -76578,6 +76671,7 @@ Escherichia coli strain AMC_877,amoxicillin/clavulanic acid,Susceptible
 Escherichia coli strain AMC_877,ampicillin,Susceptible
 Escherichia coli strain AMC_878,amoxicillin/clavulanic acid,Resistant
 Escherichia coli strain AMC_878,ampicillin,Resistant
+Escherichia coli strain AMC_879,amoxicillin,Susceptible
 Escherichia coli strain AMC_879,amoxicillin/clavulanic acid,Susceptible
 Escherichia coli strain AMC_879,ampicillin,Resistant
 Escherichia coli strain AMC_88,amoxicillin/clavulanic acid,Susceptible
@@ -76635,6 +76729,7 @@ Escherichia coli strain AMC_900,amoxicillin/clavulanic acid,Resistant
 Escherichia coli strain AMC_900,ampicillin,Resistant
 Escherichia coli strain AMC_901,amoxicillin/clavulanic acid,Susceptible
 Escherichia coli strain AMC_901,ampicillin,Susceptible
+Escherichia coli strain AMC_902,amoxicillin,Susceptible
 Escherichia coli strain AMC_902,amoxicillin/clavulanic acid,Susceptible
 Escherichia coli strain AMC_902,ampicillin,Resistant
 Escherichia coli strain AMC_903,amoxicillin/clavulanic acid,Resistant
@@ -76673,6 +76768,7 @@ Escherichia coli strain AMC_916,amoxicillin/clavulanic acid,Resistant
 Escherichia coli strain AMC_916,ampicillin,Resistant
 Escherichia coli strain AMC_917,amoxicillin/clavulanic acid,Resistant
 Escherichia coli strain AMC_917,ampicillin,Resistant
+Escherichia coli strain AMC_918,amoxicillin,Susceptible
 Escherichia coli strain AMC_918,amoxicillin/clavulanic acid,Susceptible
 Escherichia coli strain AMC_918,ampicillin,Resistant
 Escherichia coli strain AMC_919,amoxicillin,Susceptible
@@ -76691,6 +76787,7 @@ Escherichia coli strain AMC_923,amoxicillin/clavulanic acid,Susceptible
 Escherichia coli strain AMC_923,ampicillin,Susceptible
 Escherichia coli strain AMC_924,amoxicillin/clavulanic acid,Susceptible
 Escherichia coli strain AMC_924,ampicillin,Resistant
+Escherichia coli strain AMC_925,amoxicillin,Resistant
 Escherichia coli strain AMC_925,amoxicillin/clavulanic acid,Resistant
 Escherichia coli strain AMC_925,ampicillin,Resistant
 Escherichia coli strain AMC_926,amoxicillin/clavulanic acid,Resistant
@@ -76707,12 +76804,14 @@ Escherichia coli strain AMC_93,amoxicillin/clavulanic acid,Susceptible
 Escherichia coli strain AMC_93,ampicillin,Susceptible
 Escherichia coli strain AMC_930,amoxicillin/clavulanic acid,Susceptible
 Escherichia coli strain AMC_930,ampicillin,Resistant
+Escherichia coli strain AMC_931,amoxicillin,Susceptible
 Escherichia coli strain AMC_931,amoxicillin/clavulanic acid,Susceptible
 Escherichia coli strain AMC_931,ampicillin,Resistant
 Escherichia coli strain AMC_932,amoxicillin/clavulanic acid,Susceptible
 Escherichia coli strain AMC_932,ampicillin,Susceptible
 Escherichia coli strain AMC_933,amoxicillin/clavulanic acid,Resistant
 Escherichia coli strain AMC_933,ampicillin,Resistant
+Escherichia coli strain AMC_934,amoxicillin,Susceptible
 Escherichia coli strain AMC_934,amoxicillin/clavulanic acid,Susceptible
 Escherichia coli strain AMC_934,ampicillin,Resistant
 Escherichia coli strain AMC_935,amoxicillin,Resistant
@@ -76723,8 +76822,10 @@ Escherichia coli strain AMC_936,amoxicillin/clavulanic acid,Resistant
 Escherichia coli strain AMC_936,ampicillin,Resistant
 Escherichia coli strain AMC_937,amoxicillin/clavulanic acid,Resistant
 Escherichia coli strain AMC_937,ampicillin,Resistant
+Escherichia coli strain AMC_938,amoxicillin,Resistant
 Escherichia coli strain AMC_938,amoxicillin/clavulanic acid,Resistant
 Escherichia coli strain AMC_938,ampicillin,Resistant
+Escherichia coli strain AMC_939,amoxicillin,Resistant
 Escherichia coli strain AMC_939,amoxicillin/clavulanic acid,Resistant
 Escherichia coli strain AMC_939,ampicillin,Resistant
 Escherichia coli strain AMC_94,amoxicillin/clavulanic acid,Susceptible
@@ -76743,14 +76844,17 @@ Escherichia coli strain AMC_945,amoxicillin/clavulanic acid,Susceptible
 Escherichia coli strain AMC_945,ampicillin,Susceptible
 Escherichia coli strain AMC_946,amoxicillin/clavulanic acid,Resistant
 Escherichia coli strain AMC_946,ampicillin,Resistant
+Escherichia coli strain AMC_947,amoxicillin,Resistant
 Escherichia coli strain AMC_947,amoxicillin/clavulanic acid,Resistant
 Escherichia coli strain AMC_947,ampicillin,Resistant
+Escherichia coli strain AMC_948,amoxicillin,Resistant
 Escherichia coli strain AMC_948,amoxicillin/clavulanic acid,Resistant
 Escherichia coli strain AMC_948,ampicillin,Resistant
 Escherichia coli strain AMC_949,amoxicillin/clavulanic acid,Resistant
 Escherichia coli strain AMC_949,ampicillin,Resistant
 Escherichia coli strain AMC_95,amoxicillin/clavulanic acid,Susceptible
 Escherichia coli strain AMC_95,ampicillin,Susceptible
+Escherichia coli strain AMC_950,amoxicillin,Susceptible
 Escherichia coli strain AMC_950,amoxicillin/clavulanic acid,Susceptible
 Escherichia coli strain AMC_950,ampicillin,Resistant
 Escherichia coli strain AMC_951,amoxicillin/clavulanic acid,Susceptible
@@ -76761,18 +76865,21 @@ Escherichia coli strain AMC_953,amoxicillin/clavulanic acid,Susceptible
 Escherichia coli strain AMC_953,ampicillin,Susceptible
 Escherichia coli strain AMC_954,amoxicillin/clavulanic acid,Susceptible
 Escherichia coli strain AMC_954,ampicillin,Susceptible
+Escherichia coli strain AMC_955,amoxicillin,Susceptible
 Escherichia coli strain AMC_955,amoxicillin/clavulanic acid,Susceptible
 Escherichia coli strain AMC_955,ampicillin,Resistant
 Escherichia coli strain AMC_956,amoxicillin/clavulanic acid,Resistant
 Escherichia coli strain AMC_956,ampicillin,Resistant
 Escherichia coli strain AMC_957,amoxicillin/clavulanic acid,Susceptible
 Escherichia coli strain AMC_957,ampicillin,Susceptible
+Escherichia coli strain AMC_958,amoxicillin,Susceptible
 Escherichia coli strain AMC_958,amoxicillin/clavulanic acid,Resistant
 Escherichia coli strain AMC_958,ampicillin,Resistant
 Escherichia coli strain AMC_959,amoxicillin/clavulanic acid,Susceptible
 Escherichia coli strain AMC_959,ampicillin,Susceptible
 Escherichia coli strain AMC_96,amoxicillin/clavulanic acid,Susceptible
 Escherichia coli strain AMC_96,ampicillin,Resistant
+Escherichia coli strain AMC_960,amoxicillin,Resistant
 Escherichia coli strain AMC_960,amoxicillin/clavulanic acid,Resistant
 Escherichia coli strain AMC_960,ampicillin,Resistant
 Escherichia coli strain AMC_961,amoxicillin,Resistant
@@ -76782,6 +76889,7 @@ Escherichia coli strain AMC_962,amoxicillin/clavulanic acid,Susceptible
 Escherichia coli strain AMC_962,ampicillin,Resistant
 Escherichia coli strain AMC_963,amoxicillin/clavulanic acid,Susceptible
 Escherichia coli strain AMC_963,ampicillin,Susceptible
+Escherichia coli strain AMC_964,amoxicillin,Resistant
 Escherichia coli strain AMC_964,amoxicillin/clavulanic acid,Resistant
 Escherichia coli strain AMC_964,ampicillin,Resistant
 Escherichia coli strain AMC_965,amoxicillin/clavulanic acid,Susceptible
