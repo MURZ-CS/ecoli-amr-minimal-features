@@ -14,8 +14,8 @@ from sklearn.metrics import (
 # PHASE 2 STEP 2: BASELINE MODELS (no feature selection)
 # ============================================================
 
-PROC = r"data\processed"
-OUT = r"data\processed"
+PROC = os.path.join("data", "processed")
+OUT = PROC
 RESULTS = {}
 
 X_train = np.load(os.path.join(PROC, "phase2_X_train_raw.npy"))
@@ -26,7 +26,7 @@ y_test  = pd.read_csv(os.path.join(PROC, "phase2_y_test.csv"),
                       index_col=0)["resistant"].values
 
 feature_cols = [c for c in pd.read_csv(
-    r"data\processed\trimethoprim_feature_matrix_clean.csv", index_col=0
+    os.path.join(PROC, "trimethoprim_feature_matrix_clean.csv"), index_col=0
 ).columns if c != "resistant"]
 
 print("=" * 70)
