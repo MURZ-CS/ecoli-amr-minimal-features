@@ -10,12 +10,18 @@ Run the scripts from the repository root so the relative paths resolve.
 """
 
 import os
+import warnings
 
 import numpy as np
 import pandas as pd
 import scipy.sparse as sp
 from sklearn.metrics import f1_score, precision_score, recall_score, roc_auc_score
 from sklearn.model_selection import train_test_split
+
+# requirements.txt is unpinned, so keep penalty="l1" (works on old and new scikit-learn)
+# and silence the deprecation notices that scikit-learn >= 1.8 emits for it.
+warnings.filterwarnings("ignore", message=".*penalty.*", category=FutureWarning)
+warnings.filterwarnings("ignore", message="Inconsistent values: penalty", category=UserWarning)
 
 PROC = os.path.join("data", "processed")
 IMAGES = "images"
