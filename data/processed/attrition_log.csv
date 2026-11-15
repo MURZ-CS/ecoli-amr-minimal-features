@@ -1,0 +1,8 @@
+step,description,n_rows,n_strains,reason
+1_raw_load,Raw load of BVBRC AMR dataset,195795,12747,Initial baseline
+2_standardize_text,Text standardization (whitespace & lowercasing),195795,12747,No rows dropped; merged whitespace duplicates
+3_id_consistency_check,Genome Name <-> Genome ID audit,195795,12747,No rows dropped; documented metadata anomalies
+4_source_audit,Laboratory evidence verification,195795,12747,No rows dropped; 100% lab-derived confirmed
+5_separate_missing_phenotype,Partition rows with missing categorical phenotype,95178,8804,"Partitioned 100,617 rows lacking categorical phenotype"
+6_phenotype_mapping,Map binary labels & drop Intermediate,93119,8803,"Dropped 2,059 Intermediate rows"
+7_conflict_resolution,Majority vote conflict resolution & tie removal,88368,8803,Resolved 108 conflicts; dropped 41 ties

@@ -1,0 +1,11 @@
+{
+  "primary": "ciprofloxacin",
+  "backup": "ampicillin",
+  "primary_linked_strains": 5946,
+  "primary_resistant": 1286,
+  "primary_susceptible": 4660,
+  "primary_resistant_rate": 0.2163,
+  "backup_linked_strains": 4869,
+  "backup_resistant": 2436,
+  "backup_susceptible": 2433
+}
