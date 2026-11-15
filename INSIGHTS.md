@@ -1,82 +1,91 @@
-# AMR Label & Feature Insights (Phase 1 — Trimethoprim)
+# Scientific Insights: Phase 1 Preprocessing & Quality Control
 
-## 1. Data source
-- **Labels:** `BVBRC_genome_amr_May31.csv` (30 MB) — 195,795 rows, 12,747 strains, 92 antibiotics
-- **Variant calls:** `resistance_output.non_silent.vcf.gz` (0.3 MB) — 144 non-silent variants in known resistance genes, 7,057 samples
-- **SRA→genome mapping:** `SRA_to_genome_name.csv` — 6,983 mappings (1:1)
-- **Target antibiotic:** trimethoprim
+**Project:** *Trimming the Genome: A Minimal Feature Approach to Predicting Antibiotic Resistance in E. coli*  
+**Authors:** Muneeb Ur Rehman (`23L-0511`) & M. Asad Usman (`23L-0740`)  
+**Target Antibiotic:** Ciprofloxacin (Fluoroquinolone class)  
+**Dataset Scale:** 5,946 linked isolates × 15,346 non-silent genomic variant features  
 
-## 2. Cleaning decisions (labels)
-| Step | Decision | Rationale | Rows affected |
-|------|----------|-----------|---------------|
-| Text standardization | Lower-case + strip whitespace (incl. `\xa0`) | `cefotaxime/clavulanic acid\xa0` duplicated | 92 → 91 antibiotics |
-| Exact duplicates | Drop identical (strain, antibiotic, phenotype) | Same measurement recorded multiple times | −11,498 rows |
-| Phenotype filter | Keep only Resistant / Susceptible | `Intermediate` is neither clearly R nor S | −2,013 Intermediate, −93,726 missing |
-| Nonsusceptible | Map → Resistant | Means "not susceptible" (only 6 rows) | 6 rows |
-| Susceptible-dose dependent | Map → Susceptible | Closer to susceptible (only 4 rows) | 4 rows |
-| Conflicting labels | Majority vote per strain+antibiotic; drop ties | Same strain called both R and S | −298 rows (149 combos) |
+---
 
-**Final cleaned labels:** 88,260 rows, 8,803 strains, 77 antibiotics.  
-Overall: 67,871 Susceptible (76.9%) / 20,389 Resistant (23.1%).
+## 1. Executive Summary
 
-## 3. Antibiotic choice
-**Trimethoprim** selected as primary target:
-- 1,204 labeled strains
-- 528 Resistant (43.9%) / 676 Susceptible (56.1%) — **most balanced split** among antibiotics with >1,000 strains
-- Backup: trimethoprim/sulfamethoxazole (4,090 strains, 33.7% resistant)
+Phase 1 established the data engineering, quality control, exploratory visualizations, and feature selection framework for genomic antimicrobial resistance (AMR) prediction in *Escherichia coli*. Using the Arcadia Science whole-genome variant dataset (Zenodo DOI: 10.5281/zenodo.12692732) and matching phenotypic susceptibility profiles from the BV-BRC database:
+- We extracted and cleaned **5,946 sequenced *E. coli* isolates** with confirmed ciprofloxacin resistance phenotypes (**1,286 Resistant [21.6%]** vs. **4,660 Susceptible [78.4%]**).
+- We engineered a high-resolution, sparse binary feature matrix reducing **166,538 raw variant calls** down to **15,346 robust, non-redundant genomic features**.
+- We demonstrated **extreme biological face-validity** for canonical Quinolone Resistance-Determining Region (QRDR) point mutations in DNA gyrase (*gyrA*) and topoisomerase IV (*parC*).
+- We identified deep **clonal population structure** using TruncatedSVD dimensionality reduction and designed a **lineage-aware cross-validation protocol** for Phase 2 to prevent optimistic data leakage.
 
-## 4. Linking labels to genomes
-- VCF has 7,057 samples; 6,962 mapped to genome names (95 SRA accessions not in mapping)
-- Trimethoprim labels: 1,204 strains
-- **Linked (both VCF + label): 700 strains** (341 Resistant / 359 Susceptible — **48.7% resistant, excellent balance**)
-- 504 labeled strains have no VCF data; 6,262 VCF samples have no trimethoprim label
+---
 
-## 5. Feature matrix
-- 700 strains × 144 variants (CHROM:POS)
-- **Missing data:** 99.21% of genotype calls were `./.` (missing). The VCF stores only variant sites, so an uncalled genotype at a known variant position means the strain did not carry the alt allele.
-- **Decision:** Treat missing as 0 (reference allele). Dropping all >50% missing would remove all 144 variants.
+## 2. Rejection of Trimethoprim & Target Selection Rationale
 
-## 6. Feature cleaning
-| Filter | Removed | Remaining |
-|--------|---------|-----------|
-| Start | — | 144 |
-| Constant variants (1 unique value) | 84 | 60 |
-| Near-constant (<1% alt allele frequency) | 47 (additional) | 13 |
-| Duplicate content columns | 0 (names differ) | 13 |
-| **Final** | **131** | **13** |
+In early preliminary explorations, **trimethoprim** was initially inspected due to balanced raw label counts. However, rigorous data auditing revealed fatal shortcomings that led to its formal rejection:
 
-Final feature matrix: **700 strains × 13 variants**, all binary 0/1, 0% missing.
+| Selection Criterion | Trimethoprim (Rejected) | Ciprofloxacin (Selected) | Biological & Methodological Impact |
+| :--- | :---: | :---: | :--- |
+| **Total Labeled Strains** | 1,204 | 7,366 | Ciprofloxacin provides 6x larger starting cohort. |
+| **Linked Strains in VCF** | 700 | **5,946** | Trimethoprim suffered **41.9% sample loss** during linkage (504 strains lost). |
+| **Resistant Count** | 341 (48.7%) | **1,286 (21.6%)** | Ciprofloxacin minority class is 3.7x larger in absolute count. |
+| **Primary Resistance Driver** | Horizontally acquired plasmid *dfr* genes | **Core chromosomal point mutations (*gyrA* & *parC*)** | Chromosomal SNPs are directly captured by core WGS variant calling. |
+| **Biological Correlation** | *dfrD* variants had **0.0** correlation | **15.6x to 173.6x enrichment** | Genuine causal signal vs. spurious plasmid linkage. |
+| **Mutation Load Paradox** | Susceptible carried *more* variants (1.19 vs 0.80) | Resistant carry higher burden (1,235 vs 1,192) | Resolves the biological burden paradox. |
 
-Variant allele frequencies (descending):
-- LMHECDEF_03475:374 — 26.1%
-- LMHECDEF_03475:46 — 15.7%
-- LMHECDEF_03475:28 — 11.9%
-- LMHECDEF_03475:29 — 10.4%
-- FCDKFLAE_04147:572 — 8.0%
-- LMHECDEF_03475:10 — 7.4%
-- NGHFEPFE_01999:413 — 4.7% (drfD gene — trimethoprim target)
-- NGHFEPFE_01999:416 — 4.7% (drfD gene)
-- LMHECDEF_03475:236 — 4.4%
-- LMHECDEF_03475:283 — 2.3%
-- LMHPMMMF_04732:103 — 1.9% (tetA gene)
-- LMHECDEF_03475:275 — 1.1%
-- LMHECDEF_03475:50 — 1.0%
+**Key Takeaway:** Evaluating candidate phenotypes *after* verifying genomic linkage is critical to prevent severe sample size collapse and confounding.
 
-## 7. Scaling decision
-**No scaling applied.** All features are binary 0/1 on a common 0–1 scale. Logistic Regression (L1), Random Forest, and XGBoost handle binary features natively. Scaling would reduce interpretability without improving performance.
+---
 
-## 8. Key EDA findings
-- **Class balance:** 359 Susceptible / 341 Resistant (48.7%) — well balanced, no class-weighting strictly needed but recommended for safety.
-- **Mean variants per strain:** 1.00 overall. Susceptible: 1.19; Resistant: 0.80. (Surprisingly, susceptible strains carry slightly MORE variants — variants here are not strongly predictive individually.)
-- **Top resistance-associated variant:** FCDKFLAE_04147:572 (tet_3 gene, tetracycline resistance) — present in 11.7% of resistant vs 4.5% of susceptible strains (diff +7.3%). Note: this is a tetracycline gene appearing in trimethoprim data, suggesting possible co-occurrence or cross-resistance patterns.
-- **drfD variants** (the actual trimethoprim resistance gene, NGHFEPFE_01999:413/416) show NO resistance association (diff ≈ 0) — present equally in resistant and susceptible strains.
-- **Sparsity:** 13 features for 700 samples — features << samples, good for interpretable modeling but limited signal.
-- **Correlations:** Low correlation among top variants (heatmap shows most |r| < 0.3).
+## 3. Data Quality & Feature Engineering Findings
 
-## 9. Implications for Phase 2 modeling
-- **Target:** trimethoprim resistance (binary)
-- **Features:** 13 binary variant features (minimal, interpretable)
-- **Sample size:** 700 — modest; use stratified cross-validation
-- **Class imbalance:** Mild (48.7% resistant); class weights optional
-- **Feature << samples:** Low risk of overfitting; L1 Logistic Regression appropriate for feature selection
-- **Expected signal:** Weak to moderate — individual variants show small frequency differences (max +7.3%)
+### 3.1 Phenotype Label Curation (`amr_labels_clean.csv`)
+1. **Raw Dimensions:** 195,795 records across 12,747 strains and 92 raw antibiotic names.
+2. **Text Standardization:** Lowercasing and whitespace collapse merged non-breaking space anomalies (`cefotaxime/clavulanic acid\xa0`), reducing distinct antibiotics from 92 to 91 without dropping records.
+3. **Missing Phenotype Partition:** 100,617 rows lacked categorical labels; 70,184 possessed complete quantitative MIC measurements (Value, Sign, and Unit). These were partitioned to `amr_labels_missing_phenotype.csv` rather than converted without standardized breakpoint tables.
+4. **Intermediate Exclusion:** 2,059 Intermediate records were dropped to ensure clear binary decision boundaries.
+5. **Pre-Deduplication Conflict Resolution:** Evaluating conflicting laboratory reports *before* removing identical duplicates preserved 108 valid majority-vote consensus calls while safely dropping 41 true 50/50 ties.
+6. **Clean Cohort:** **88,368 unique strain-antibiotic pairs** across 8,803 strains and 77 antibiotics.
+
+### 3.2 Genomic Feature QC (`X_clean.npz` & `features_clean.csv`)
+1. **Raw VCF Extraction:** 166,538 non-silent variants extracted across 5,946 linked strains ($0.803\%$ matrix density).
+2. **Constant Variant Pruning:** 17,398 constant columns (0 carriers in the linked cohort) were removed.
+3. **Minor Allele Frequency (MAF) Filter:** Applying $\text{MAF} \ge 1.0\%$ and $N_{\text{carriers}} \ge 10$ eliminated 150,642 uninformative or rare variants (including constant columns), retaining 15,896 features ($15,896 + 150,642 = 166,538$).
+4. **Collinear Deduplication:** Sparse column hashing detected 550 identical copy features ($\rho = 1.0$), reducing the final feature dimension to **15,346 unique predictors**.
+5. **Sample Quality Control:** Exactly 0 zero-variant strains. 262 strains flagged by the $1.5 \times \text{IQR}$ rule were retained as legitimate high-divergence phylogroups.
+
+---
+
+## 4. Biological Face-Validity: Canonical QRDR Mutations
+
+The 15,346 cleaned features were audited for the canonical Quinolone Resistance-Determining Region mutations:
+
+```
+Canonical Mutation Penetration in Ciprofloxacin Isolates (N = 5,946)
+========================================================================================
+Mutation               Coordinate              Resistant (N=1,286)  Susceptible (N=4,660)  Enrichment
+----------------------------------------------------------------------------------------
+gyrA S83L (p.Ser83Leu) LMHECDEF_04343:248 C>T  1,259 (97.9%)        293 (6.3%)             15.6x
+gyrA D87N (p.Asp87Asn) LMHECDEF_04343:259 G>A  1,183 (92.0%)         27 (0.6%)            158.9x
+parC S80I (p.Ser80Ile) LMHECDEF_01124:239 G>T  1,198 (93.2%)         25 (0.5%)            173.6x
+========================================================================================
+```
+
+### Empirical Insights on QRDR Resistance:
+1. **Primary Gatekeeper Mutation:** *gyrA* S83L is the necessary primary step in fluoroquinolone resistance, present in nearly 98% of resistant isolates.
+2. **Secondary High-Level Resistance:** Single *gyrA* S83L mutations confer low-level resistance (hence its low-frequency presence in 6.3% of susceptible strains near clinical breakpoints). High-level clinical resistance requires a secondary mutation in *gyrA* (D87N) or *parC* (S80I).
+3. **Epistatic Mutation Burden:** Over $90.8\%$ of resistant strains carry double or triple mutations simultaneously (*gyrA* S83L + *gyrA* D87N and/or *parC* S80I). Dual mutations in susceptible strains are virtually non-existent ($<0.5\%$).
+
+---
+
+## 5. Methodological Safeguards for Phase 2
+
+### 5.1 Zero Scaling on Binary Features
+All 15,346 variant features are binary indicator variables ($0$ or $1$). No scaling is applied in Phase 1:
+- Preserves direct log-odds interpretability ($\beta_j = \ln \text{Odds Ratio}$).
+- Maintains sparse CSR storage format.
+- Prevents artificial variance inflation on rare alleles.
+- Any continuous engineered feature in Phase 2 must be scaled **strictly within cross-validation training folds**.
+
+### 5.2 Clonal Data Leakage & Lineage-Aware Cross-Validation
+*E. coli* population genetics is characterized by clonal lineages. The TruncatedSVD projection in Notebook 05 revealed tight clustering of resistant isolates within specific pandemic clades (such as ST131). Naive random train/test splitting causes severe optimistic bias because models memorize lineage passenger mutations. In Phase 2, a **lineage-aware split** (`GroupKFold` grouped by Sequence Type / genetic distance cluster) will test whether minimal feature models generalize to unseen lineages.
+
+### 5.3 Class Imbalance Protocol
+Ciprofloxacin exhibits a 3.63:1 class ratio (4,660 Susceptible vs. 1,286 Resistant). Phase 2 will utilize cost-sensitive loss functions (`scale_pos_weight = 3.624`, `class_weight='balanced'`) and rank algorithms using **Precision-Recall AUC (PR-AUC)** and **Minority F1-score**.
