@@ -1,0 +1,16 @@
+services:
+  ecoli-amr:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: ecoli-amr
+    working_dir: /app
+    volumes:
+      - .:/app
+    ports:
+      - "8888:8888"
+    environment:
+      JUPYTER_ENABLE_LAB: "yes"
+    command: >
+      jupyter lab --ip=0.0.0.0 --port=8888 --no-browser --allow-root
+      --ServerApp.token='' --ServerApp.password=''
