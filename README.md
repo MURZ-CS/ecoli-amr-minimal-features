@@ -2,7 +2,11 @@
 
 **Course:** Data Science  
 **Deliverable:** Phase 1 (data cleaning, EDA, insights, scaling decision; no model training)  
-**Group members:** `[add names and roll numbers here]`
+**Repository:** https://github.com/MURZ-CS/ecoli-amr-minimal-features  
+**Group members:**
+- Muneeb Ur Rehman (23L-0511)
+- Abdul Moiz Ahmed (23L-2528)
+- Abdul Rehman (23L-0787)
 
 ---
 
@@ -145,7 +149,7 @@ Everything we produce goes into `data\processed\`. Run `git ls-files data/proces
 
 ## 9. Graphs
 
-All plots are saved in `images\`. (Delete any line below whose file is not in your folder.)
+All plots are saved in `images\`, and each one is also shown in the notebooks.
 
 | File | What it shows |
 |---|---|
@@ -174,7 +178,7 @@ All plots are saved in `images\`. (Delete any line below whose file is not in yo
 
 **Environment (PowerShell):**
 ```powershell
-git clone <your repo URL>
+git clone https://github.com/MURZ-CS/ecoli-amr-minimal-features.git
 cd ecoli-amr-minimal-features
 python -m venv venv
 venv\Scripts\Activate.ps1
