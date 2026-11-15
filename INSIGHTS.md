@@ -1,7 +1,7 @@
 # Scientific Insights: Phase 1 Preprocessing & Quality Control
 
 **Project:** *Trimming the Genome: A Minimal Feature Approach to Predicting Antibiotic Resistance in E. coli*  
-**Authors:** Muneeb Ur Rehman (`23L-0511`) & M. Asad Usman (`23L-0740`)  
+**Authors:** Abdul Moiz Ahmed (`23L-2528`) & Abdul Rehman (`23L-0787`)  
 **Target Antibiotic:** Ciprofloxacin (Fluoroquinolone class)  
 **Dataset Scale:** 5,946 linked isolates × 15,346 non-silent genomic variant features  
 
