@@ -1,5 +1,5 @@
-maf_threshold,min_carriers,n_remaining,n_dropped
-0.005,10,24530,142008
-0.01,10,15896,150642
-0.02,10,9309,157229
-0.05,10,4846,161692
+maf_threshold,maf_pct,min_carriers,variants_retained,variants_dropped,retention_pct
+0.005,0.5%,10,24530,142008,14.73
+0.01,1.0%,10,15896,150642,9.54
+0.02,2.0%,10,9309,157229,5.59
+0.05,5.0%,10,4846,161692,2.91

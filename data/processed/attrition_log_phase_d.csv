@@ -1,4 +1,5 @@
-step,n_variants,n_strains,reason
-Raw variants,166538,5946,Initial VCF parse (Phase C)
-MAF >= 1% + >= 10 carriers,15896,5946,MAF filtering (D1)
-Remove identical columns,15346,5946,Column deduplication (D2)
+step,n_features,reduction,reason
+Raw variant calls (Phase C matrix),166538,0,Initial extraction from Big VCF
+Constant column removal,149140,17398,Zero carriers in linked strains
+MAF >= 1.0% & carriers >= 10 (D1),15896,133244,Standard GWAS rare-variant filter
+Duplicate column deduplication (D2),15346,550,Merged collinear identical columns
