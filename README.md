@@ -271,9 +271,15 @@ ecoli-amr-minimal-features/
 │   ├── 03_feature_matrix_from_vcf.ipynb
 │   ├── 04_feature_cleaning_and_sample_qc.ipynb
 │   ├── 05_eda.ipynb
-│   └── 06_scaling_and_insights.ipynb
+│   ├── 06_scaling_and_insights.ipynb
+│   ├── 07_baselines.ipynb
+│   ├── 08_feature_selection.ipynb
+│   └── 09_results.ipynb
 │
-├── images/                      # EDA plots and visualizations
+├── images/                      # EDA plots and Phase 2 visualizations
+├── results/
+│   ├── trimming_results.json    # Standardized Phase 2 schema and final features
+│   └── sweep_results.csv        # 117-experiment feature sweep records
 │
 ├── phase_a_label_cleaning.py
 ├── phase_b_linking_and_selection.py
@@ -282,8 +288,10 @@ ecoli-amr-minimal-features/
 ├── phase_d2_duplicates.py
 ├── phase_d3_sample_qc.py
 ├── phase_d4_missingness.py
+├── phase2_step1_split.py
+├── phase2_step2_sweep.py
 │
-├── phase2_wip/                  # Early Phase 2 experiments
+├── phase2_wip/                  # Early Phase 2 work (not part of Phase 1; used earlier antibiotic choice and is superseded)
 ├── INSIGHTS.md                  # Findings and research insights
 ├── requirements.txt
 └── README.md
@@ -312,6 +320,7 @@ All cleaned outputs are stored in `data/processed/`.
 | `strain_missing_stats.csv` | Missing genotype statistics |
 | `strain_outlier_flags.csv` | Strain-level outlier flags |
 | `scaling_decision.txt` | Explanation of the scaling decision |
+| `split.csv` | Lineage-aware 80/20 train/test partition (4,810 train, 1,136 test) |
 
 Files exceeding GitHub's tracking limits are excluded and regenerated through the processing scripts.
 
@@ -334,6 +343,10 @@ All generated plots are saved in the `images/` directory and are also available 
 | `clustermap_top40.png` | Correlation structure of the 40 most frequent variants |
 | `svd_population_structure.png` | Two-dimensional projection of strain population structure |
 | `metadata_resistance_trends.png` | Resistance trends across available metadata |
+| `phase2_baseline_comparison.png` | Baseline model discrimination metrics across all 15,346 features on the held-out test set |
+| `phase2_feature_sweep_prauc.png` | Test PR-AUC trajectory across selection methods (Chi2, L1, RF, SVD) as k sweeps from 1 to 15,346 |
+| `phase2_minimal_3features_carriers.png` | Carrier rates of the minimal 3 QRDR mutations in resistant vs. susceptible cohorts |
+| `phase2_feature_trimming_waterfall.png` | Log-scale feature reduction across pipeline stages (166,538 -> 15,896 -> 15,346 -> 3) |
 
 ---
 
@@ -348,6 +361,9 @@ The following limitations and assumptions are important when interpreting the Ph
 - **Population structure:** Genetic similarities between strains can cause data leakage during random train/test splitting. A lineage-aware split is needed.
 - **Single antibiotic:** The current study focuses only on ciprofloxacin.
 - **Rare variants:** The 1% frequency threshold may remove rare variants that could still contribute to antibiotic resistance.
+- **Single split evaluation:** Phase 2 models were evaluated on a single 80/20 lineage-aware split. While groups were strictly segregated, full repeated outer cross-validation would provide tighter confidence bounds.
+- **Single antibiotic mechanism:** Ciprofloxacin resistance is predominantly driven by chromosomal point mutations in topoisomerases; findings do not generalize directly to drugs with plasmid-mediated resistance mechanisms (e.g. trimethoprim or aminoglycosides).
+- **Clonal structure approximation:** Lineage clusters were approximated using TruncatedSVD (50 components) and KMeans (k=20) rather than formal multi-locus sequence typing (MLST) or core-genome phylogenetic trees.
 
 ---
 
@@ -437,26 +453,67 @@ Open the `notebooks/` directory and execute notebooks in the following order:
 4. `04_feature_cleaning_and_sample_qc.ipynb`
 5. `05_eda.ipynb`
 6. `06_scaling_and_insights.ipynb`
+7. `07_baselines.ipynb`
+8. `08_feature_selection.ipynb`
+9. `09_results.ipynb`
 
-Notebooks 01, 02, 04, 05, and 06 reproduce their computations using the saved data. Notebook 03 loads the precomputed feature matrix rather than parsing the VCF again.
+Notebooks 01, 02, 04, 05, 06, 07, 08, and 09 reproduce their computations using the saved data in seconds. Notebook 03 loads the precomputed feature matrix rather than parsing the 315 MB VCF again.
 
 ---
 
-## 12. Phase 2 — Planned Work
+## 12. Phase 2 — Minimal Feature AMR Modeling & Findings
 
-Phase 2 will focus on machine-learning experiments and identifying a minimal set of genomic features for ciprofloxacin resistance prediction.
+Phase 2 completed the machine-learning benchmark and systematic genomic feature trimming for ciprofloxacin resistance prediction in *E. coli*.
 
-Planned activities include:
+### 12.1 Lineage-Aware Split Formulation
+To prevent clonal data leakage, isolates were clustered into 20 genetic groups using TruncatedSVD (50 components) and KMeans ($k=20$, random_state=42). A fixed 80/20 train/test split was established via `StratifiedGroupKFold`:
+- **Training Cohort:** 4,810 strains (1,111 Resistant, 3,699 Susceptible; resistance rate 23.10%)
+- **Testing Cohort:** 1,136 strains (175 Resistant, 961 Susceptible; resistance rate 15.40%)
+- **Lineage Segregation:** Exactly **0 overlapping groups** between train and test (`data/processed/split.csv`).
 
-1. **Baseline Models:** Train Logistic Regression with L1 regularization, Random Forest, and XGBoost using all 15,346 features.
-2. **Feature Selection:** Experiment with filter-based, embedded, and dimensionality-reduction approaches.
-3. **Feature Reduction:** Gradually reduce the number of features and evaluate when predictive performance begins to decline.
-4. **Class Imbalance:** Investigate class weighting and other appropriate strategies.
-5. **Lineage-Aware Evaluation:** Use lineage-aware data splitting and cross-validation to reduce the risk of clonal data leakage.
-6. **Performance Evaluation:** Compare models using F1-score, precision, recall, ROC-AUC, and PR-AUC.
-7. **Final Comparison:** Compare full-feature and minimal-feature models to evaluate the trade-off between predictive performance, computational efficiency, and interpretability.
+### 12.2 Baseline Classifiers on All 15,346 Features
+All models were fitted strictly on the training partition and evaluated out-of-sample on the test partition:
 
-**The ultimate objective is to determine how much the genomic feature space can be reduced while retaining most of the predictive performance.**
+| Model Architecture | Precision | Recall | F1-Score | ROC-AUC | PR-AUC | Train Time |
+|---|---|---|---|---|---|---|
+| **L1 Logistic Regression (SAGA, C=1.0)** | 0.9808 | 0.8743 | 0.9245 | 0.9775 | 0.9491 | 130.9s |
+| **Random Forest (300 trees, balanced)** | 1.0000 | 0.0457 | 0.0874 | 0.9689 | 0.9125 | 3.0s |
+| **XGBoost (Hist, scale_pos_weight=3.33)** | 0.9730 | 0.8229 | 0.8916 | 0.9787 | **0.9602** | 4.5s |
+
+*Observation:* XGBoost delivered the highest PR-AUC (0.9602), setting the 95% retention target at **PR-AUC $\ge 0.9122$** ($0.95 \times 0.9602$).
+
+### 12.3 Systematic Feature Trimming Sweep
+We ranked features strictly on training data using:
+1. Univariate Chi-squared test (`chi2`)
+2. L1 Logistic Regression coefficients (`L1_coef`)
+3. Random Forest Gini importance (`RF_imp`)
+4. TruncatedSVD dense latent components (`SVD`)
+
+We evaluated test performance across cardinalities $k \in [1, 2, 3, 5, 10, 20, 50, 100, 500, 15346]$ (117 total experiments recorded in `results/sweep_results.csv`).
+
+| Method | $k$ Features | F1-Score | Precision | Recall | ROC-AUC | PR-AUC | Meets 95% Target? |
+|---|---|---|---|---|---|---|---|
+| Chi-squared | 1 | 0.8847 | 0.9859 | 0.8000 | 0.8973 | 0.8182 | No |
+| Chi-squared | 2 | 0.9150 | 0.9868 | 0.8571 | 0.9267 | 0.8896 | No |
+| **Chi-squared** | **3** | **0.9313** | **0.9810** | **0.8857** | **0.9778** | **0.9367** | **Yes (0.9367 >= 0.9122)** |
+| Chi-squared | 5 | 0.9313 | 0.9810 | 0.8857 | 0.9780 | 0.9401 | Yes |
+| Chi-squared | 10 | 0.9313 | 0.9810 | 0.8857 | 0.9780 | 0.9388 | Yes |
+| Chi-squared | 20 | 0.9313 | 0.9810 | 0.8857 | 0.9842 | 0.9520 | Yes |
+| Chi-squared | 15,346 | 0.9245 | 0.9808 | 0.8743 | 0.9775 | 0.9491 | Full model |
+
+### 12.4 The Minimal 3-Feature Set & Biological Interpretability
+The smallest feature set satisfying the 95% PR-AUC retention threshold is **$k = 3$ features**, achieving a **99.98% dimension reduction** while preserving **97.55%** of the full-model PR-AUC.
+
+All three features correspond directly to canonical Quinolone Resistance-Determining Region (QRDR) mutations:
+
+| Rank | Variant ID | Gene | Protein Change | Importance ($\chi^2$) | Resistant % ($N=1,286$) | Susceptible % ($N=4,660$) | Enrichment |
+|---|---|---|---|---|---|---|---|
+| **#1** | `LMHECDEF_01124:239` | `parC` | `p.Ser80Ile` | 3,406.27 | 93.16% | 0.54% | 172.5x |
+| **#2** | `LMHECDEF_04343:259` | `gyrA` | `p.Asp87Asn` | 3,373.25 | 91.99% | 0.58% | 158.6x |
+| **#3** | `LMHECDEF_04343:248` | `gyrA` | `p.Ser83Leu` | 2,629.31 | 97.90% | 6.29% | 15.6x |
+
+- **Confirmation:** All three canonical QRDR mutations (*gyrA* S83L, *gyrA* D87N, and *parC* S80I) were selected in the top 3 positions purely by data-driven ranking without manual biological pre-filtering.
+- **Exported Artifact:** Standardized results are persisted in `results/trimming_results.json` matching the required schema with full stage count consistency ($166,538 \to 15,896 \to 15,346 \to 3$).
 
 ---
 
