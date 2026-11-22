@@ -1,5 +1,6 @@
 pandas
 numpy
+scipy
 matplotlib
 seaborn
 scikit-learn
@@ -8,3 +9,4 @@ jupyter
 ipykernel
 nbformat
 nbconvert
+streamlit

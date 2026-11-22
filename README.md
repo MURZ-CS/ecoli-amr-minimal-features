@@ -290,6 +290,9 @@ ecoli-amr-minimal-features/
 ├── phase_d4_missingness.py
 ├── phase2_step1_split.py
 ├── phase2_step2_sweep.py
+├── app.py                       # Interactive Streamlit trimming and prediction dashboard
+├── demo/                        # Demonstration isolate variant files for UI testing
+├── models/                      # Exported minimal 3-feature model artifact
 │
 ├── phase2_wip/                  # Early Phase 2 work (not part of Phase 1; used earlier antibiotic choice and is superseded)
 ├── INSIGHTS.md                  # Findings and research insights
@@ -458,6 +461,16 @@ Open the `notebooks/` directory and execute notebooks in the following order:
 9. `09_results.ipynb`
 
 Notebooks 01, 02, 04, 05, 06, 07, 08, and 09 reproduce their computations using the saved data in seconds. Notebook 03 loads the precomputed feature matrix rather than parsing the 315 MB VCF again.
+
+### Step 7 — Launch Interactive Trimming Dashboard (Optional)
+
+To interactively explore the genome trimming process, test isolate variant profiles, and view real-time QRDR mutation predictions:
+
+`ash
+streamlit run app.py
+`
+
+Sample demonstration isolate files with >1,200 variants are available in demo/ for upload and testing.
 
 ---
 
