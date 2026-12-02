@@ -1,39 +1,43 @@
 # Trimming the Genome: A Minimal Feature Approach to Predicting Antibiotic Resistance in *E. coli*
 
 **Course:** Data Science (Semester 7)  
-**Phase:** Phase 1 — Data Cleaning, EDA, Insights & Scaling Decision  
-**Repository:** [ecoli-amr-minimal-features](https://github.com/MURZ-CS/ecoli-amr-minimal-features)
+**Status:** Phase 1 (data preparation) and Phase 2 (modeling and web app) complete  
+**Repository:** [ecoli-amr-minimal-features](https://github.com/MURZ-CS/ecoli-amr-minimal-features)  
+**Live website:** not deployed. The web app runs locally; see [Setup and Reproduction](#15-setup-and-reproduction).
 
 **Group Members:**
 - Muneeb Ur Rehman (23L-0511)
-- Abdul Moiz Ahmed (23L-2528)
-- Abdul Rehman (23L-0787)
+- Abdul Moiz 
+- Abdul Rehman
 
 ---
 
-## 1. What This Project Is About
+## 1. Overview
 
-Laboratory tests used to determine whether a bacterial strain is resistant to an antibiotic can take one to several days. Predicting antibiotic resistance directly from bacterial genomic data could potentially provide results much sooner.
+### Problem statement
 
-Machine-learning approaches to antibiotic resistance prediction often rely on thousands or even millions of genomic features. Such large feature sets can make models computationally expensive, difficult to interpret, and more susceptible to overfitting.
+Laboratory tests that tell whether a bacterial strain is resistant to an antibiotic usually take one to several days. Predicting resistance directly from the bacterial genome could give an answer much sooner.
 
-Our project explores a different approach: **how few genomic features do we actually need?**
+Machine-learning approaches usually feed in thousands or even millions of genomic features. That makes models expensive, hard to interpret and prone to overfitting. A second problem is that *E. coli* strains are related to each other, so a random train/test split can put close relatives in both sets and inflate the results.
 
-We aim to predict whether an *E. coli* strain is resistant or susceptible to **ciprofloxacin** using its genomic variants. Rather than relying on the entire genomic feature space, our longer-term objective is to identify a smaller, more interpretable set of variants that retains most of the predictive performance.
+### Research question
 
-**Research Question:** Can a small, interpretable set of genomic variants retain most of the predictive performance of the full variant set for ciprofloxacin resistance in *E. coli*?
+Can a small, interpretable set of genomic variants keep most of the predictive performance of the full variant set for ciprofloxacin resistance in *E. coli*, when tested on strains from genotype clusters the model has not seen?
 
-**Phase 1** focuses entirely on data preparation and understanding the dataset. It covers label cleaning, genome linking, feature extraction, feature cleaning, exploratory data analysis, research insights, and the scaling decision. Model training and feature selection are planned for Phase 2.
+### What we did
+
+- **Phase 1:** cleaned the phenotype labels, linked them to genomes, built a sparse strain-by-variant matrix, cleaned the features, checked strain quality, ran EDA and decided on scaling.
+- **Phase 2:** built a lineage-aware train/test split, trained three models on all features, ran a 117-experiment feature-trimming sweep, identified a minimal 3-feature model, analyzed its errors, and built a Streamlit demo app.
+
+### Headline result
+
+A logistic regression using only **3 variants** (*parC* S80I, *gyrA* D87N, *gyrA* S83L) reaches a test PR-AUC of **0.9367**. That is **97.55%** of the best full-feature model (XGBoost, 0.9602) with 15,343 fewer features. It is a small drop in PR-AUC, not zero. See [Phase 2 results](#7-phase-2-modeling-and-results) for the full comparison and its limits.
 
 ---
 
 ## 2. Dataset
 
-We use the [Arcadia Science 7,000-strain *E. coli* genotype-phenotype dataset](https://doi.org/10.5281/zenodo.12692732), available on Zenodo.
-
-The dataset provides whole-genome sequencing information alongside antimicrobial resistance phenotypes collected from BV-BRC.
-
-### Dataset Overview
+We use the [Arcadia Science 7,000-strain *E. coli* genotype-phenotype dataset](https://doi.org/10.5281/zenodo.12692732) (Zenodo). It provides whole-genome variant calls together with antimicrobial resistance phenotypes from BV-BRC.
 
 | Component | Description |
 |---|---|
@@ -46,9 +50,7 @@ The dataset provides whole-genome sequencing information alongside antimicrobial
 | Antibiotics | 92 original antibiotic names |
 | Main variant file | `output.non_silent.vcf.gz` |
 
-### Final Phase 1 Dataset
-
-After cleaning phenotype labels, linking genomes, and applying feature-quality filters, the resulting dataset contains:
+### Final dataset used for modeling
 
 | Metric | Result |
 |---|---:|
@@ -57,22 +59,18 @@ After cleaning phenotype labels, linking genomes, and applying feature-quality f
 | Resistant strains | 1,286 (21.6%) |
 | Susceptible strains | 4,660 (78.4%) |
 | Feature representation | Binary (0/1) |
-| Matrix format | Sparse |
+| Matrix format | Sparse (CSR) |
 
-**Target Variable:** Ciprofloxacin resistance phenotype.
-
-- Resistant = 1
-- Susceptible = 0
-
-**Features:** Presence or absence of genomic variant alleles. Each alternate allele at a multi-allelic site is represented as a separate feature.
+**Target:** ciprofloxacin phenotype (Resistant = 1, Susceptible = 0).  
+**Features:** presence or absence of a genomic variant allele. Each alternate allele at a multi-allelic site is its own feature.
 
 ---
 
 ## 3. Why Ciprofloxacin?
 
-During antibiotic selection, we evaluated different antibiotics based on genome availability, class distribution, and whether their known resistance mechanisms could be captured by our genomic variant data.
+We compared antibiotics by genome availability, class balance, and whether their known resistance mechanism can be captured by variant data.
 
-**Ciprofloxacin was selected** because its resistance is strongly associated with well-characterized mutations in the chromosomal genes `gyrA` and `parC`.
+**Ciprofloxacin was selected** because its resistance is strongly associated with well-characterized point mutations in the chromosomal genes *gyrA* and *parC*.
 
 | Selection Criterion | Ciprofloxacin |
 |---|---:|
@@ -82,96 +80,56 @@ During antibiotic selection, we evaluated different antibiotics based on genome 
 | Susceptible strains | 4,660 |
 | Resistant class proportion | 21.6% |
 
-### Why We Rejected Trimethoprim
-
-Trimethoprim was initially considered but eventually rejected.
-
+**Trimethoprim was rejected:**
 - Only 700 of its 1,204 labeled strains had a matching genome.
-- Its resistance mechanism is largely associated with acquired `dfr` genes rather than chromosomal point mutations.
-- These acquired resistance mechanisms are not adequately represented by our selected variant-calling approach.
-- Initial exploratory analysis showed weak variant-phenotype associations.
-
-Ciprofloxacin provided substantially better genome coverage and a more suitable biological basis for genomic variant-based prediction.
+- Its resistance comes mostly from acquired *dfr* genes, not chromosomal point mutations, and our variant data represents these poorly.
+- Early exploratory analysis showed a weak variant-phenotype signal.
 
 ---
 
-## 4. Data Processing Pipeline
+## 4. Phase 1 Summary: Data Processing Pipeline
 
-Phase 1 is divided into four major stages, implemented through Python scripts and corresponding Jupyter notebooks.
+Phase 1 has four stages, each implemented as a Python script and a notebook.
 
-### Phase A — Phenotype Label Cleaning
+### Phase A: Phenotype label cleaning
+**Script:** `phase_a_label_cleaning.py` | **Notebook:** `01_label_cleaning.ipynb`
 
-**Script:** `phase_a_label_cleaning.py`  
-**Notebook:** `01_label_cleaning.ipynb`
-
-- Loaded and standardized the raw phenotype records.
-- Normalized antibiotic names and removed hidden whitespace characters.
-- Standardized resistance categories.
+- Standardized text and antibiotic names, and removed hidden whitespace characters.
 - Mapped `nonsusceptible` to Resistant and `susceptible-dose dependent` to Susceptible.
 - Removed Intermediate records.
-- Resolved conflicting labels through majority voting before duplicate removal.
-- Set aside records without Resistant/Susceptible phenotype labels.
+- Resolved conflicting labels by majority vote **before** removing duplicates.
+- Set aside records without a Resistant/Susceptible label.
 
-**Results:**
-- 195,795 original records.
-- 100,617 records without usable resistance labels were set aside.
-- 149 conflicting strain-antibiotic pairs were identified.
-- 108 conflicts were resolved through majority voting.
-- 41 tied conflicts were dropped.
-- Final result: 88,368 clean strain-antibiotic pairs across 8,803 strains and 77 antibiotics.
+**Results:** 195,795 original records; 100,617 records without a usable label set aside; 149 conflicting strain-antibiotic pairs, of which 108 were resolved by majority vote and 41 ties were dropped. Final: **88,368 clean strain-antibiotic pairs** across 8,803 strains and 77 antibiotics.
 
-MIC measurements without corresponding categorical labels were not converted because this would require appropriate breakpoint tables accounting for different standards and years.
+MIC measurements without a categorical label were not converted, because that needs breakpoint tables for each testing standard and year.
 
-### Phase B — Genome Linking & Antibiotic Selection
+### Phase B: Genome linking and antibiotic selection
+**Script:** `phase_b_linking_and_selection.py` | **Notebook:** `02_linking_and_antibiotic_selection.ipynb`
 
-**Script:** `phase_b_linking_and_selection.py`  
-**Notebook:** `02_linking_and_antibiotic_selection.ipynb`
+- Read the sample IDs from the VCF header and linked them to strain names through the SRA-to-genome mapping file.
+- Compared antibiotics by genome availability, class distribution and resistance mechanism, then chose ciprofloxacin.
 
-- Extracted genome sample identifiers from the VCF file.
-- Linked sequencing sample IDs to strain names using the SRA-to-genome mapping file.
-- Evaluated genome availability for different antibiotics.
-- Compared class distributions and resistance mechanisms.
-- Selected ciprofloxacin as the prediction target.
+**Results:** 7,057 genome samples; 6,962 matched a strain name; 95 did not; 5,946 ciprofloxacin-labeled strains have a genome.
 
-**Results:**
-- 7,057 genome samples identified.
-- 6,962 successfully matched to strain names.
-- 95 samples remained unmatched.
-- 5,946 ciprofloxacin-labeled strains had corresponding genomes.
+### Phase C: Feature matrix construction
+**Script:** `phase_c_feature_matrix.py` | **Notebook:** `03_feature_matrix_from_vcf.ipynb`
 
-### Phase C — Genomic Feature Matrix Construction
+- Streamed the main non-silent VCF and kept variants carried by at least 1% of samples, always preserving the *gyrA* and *parC* loci.
+- Encoded reference alleles as 0, alternate alleles as 1 and no-calls as missing.
+- Split multi-allelic sites into one column per alternate allele.
 
-**Script:** `phase_c_feature_matrix.py`  
-**Notebook:** `03_feature_matrix_from_vcf.ipynb`
+**Result:** 5,946 strains x 166,538 variant-allele features (sparse).
 
-This stage converts genomic variant information into a machine-learning-ready feature matrix.
+Implementation problems found and fixed: empty rows from unmatched strains, alternate alleles merged into one column, a wrong position for *parC* S80I, and wrong percentage denominators.
 
-- Streamed through the main non-silent VCF file.
-- Initially retained variants carried by at least 1% of samples, while preserving the `gyrA` and `parC` loci.
-- Encoded reference alleles as 0 and alternate alleles as 1.
-- Represented no-call genotypes as missing values.
-- Split multi-allelic sites into separate alternate-allele columns.
-- Constructed a sparse feature matrix.
+### Phase D: Feature cleaning and sample quality control
+**Scripts:** `phase_d1_maf_filter.py` to `phase_d4_missingness.py` | **Notebook:** `04_feature_cleaning_and_sample_qc.ipynb`
 
-**Result:** 5,946 strains × 166,538 variant-allele features.
-
-Several implementation issues were also identified and corrected, including empty rows from unmatched strains, incorrectly merged alternate alleles, an incorrect position for `parC` S80I, and incorrect percentage denominators.
-
-### Phase D — Feature Cleaning & Sample Quality Control
-
-**Scripts:** `phase_d1_maf_filter.py` through `phase_d4_missingness.py`  
-**Notebook:** `04_feature_cleaning_and_sample_qc.ipynb`
-
-The initial feature matrix contained many constant, rare, or redundant variants.
-
-The following operations were performed:
-
-1. **Frequency filtering:** Retained variants with a minor allele frequency of at least 1% and at least 10 carrier strains.
-2. **Duplicate detection:** Identified identical feature columns using hashing and merged them into representative features.
-3. **Sample quality control:** Examined variant counts per strain and identified potential outliers.
-4. **Missingness analysis:** Evaluated missing genotype distributions across strains and resistance classes.
-
-**Feature Reduction:**
+1. **Frequency filter:** kept variants with minor allele frequency of at least 1% and at least 10 carrier strains.
+2. **Duplicate columns:** found identical columns by hashing and merged them into representatives.
+3. **Sample QC:** looked at variant counts per strain and flagged outliers.
+4. **Missingness:** compared missing genotype rates across classes.
 
 | Processing Stage | Number of Features |
 |---|---:|
@@ -179,93 +137,201 @@ The following operations were performed:
 | After frequency filtering | 15,896 |
 | After duplicate merging | 15,346 |
 
-A total of 550 identical columns were merged.
-
-**Sample QC Results:**
-- No strains had zero variants.
-- One pair of strains had identical variant profiles.
-- 262 strains were flagged as high-variant-count outliers using the 1.5 × IQR rule.
-- These outliers were retained because high variant counts can reflect genuine genetic differences between *E. coli* lineages rather than data errors.
+A total of 550 identical columns were merged. Sample QC found no strain with zero variants, one pair of strains with identical profiles, and 262 high-variant-count strains (1.5 x IQR rule). The outliers were kept, because high variant counts often reflect genuinely distant lineages and not errors.
 
 ---
 
-## 5. Exploratory Data Analysis & Key Findings
+## 5. Phase 1 EDA and Key Findings
 
-The EDA examines class distributions, variant frequencies, missingness, known resistance mutations, and population structure.
+### 5.1 Known resistance mutations
+The three well-characterized ciprofloxacin resistance mutations separate the classes strongly:
 
-### 5.1 Known Resistance Mutations
+| Mutation | Resistant (N = 1,286) | Susceptible (N = 4,660) | Enrichment |
+|---|---:|---:|---:|
+| *gyrA* S83L | 1,259 (97.9%) | 293 (6.3%) | 15.6x |
+| *gyrA* D87N | 1,183 (92.0%) | 27 (0.6%) | 158.8x |
+| *parC* S80I | 1,198 (93.2%) | 25 (0.5%) | 173.6x |
 
-The three well-characterized ciprofloxacin resistance mutations showed strong separation between resistant and susceptible strains.
+Enrichment is the share of resistant strains carrying the variant divided by the share of susceptible strains carrying it. This is a sanity check that labels and genomes were linked correctly.
 
-| Mutation | Resistant (N = 1,286) | Susceptible (N = 4,660) |
-|---|---:|---:|
-| `gyrA` S83L | 1,259 (97.9%) | 293 (6.3%) |
-| `gyrA` D87N | 1,183 (92.0%) | 27 (0.6%) |
-| `parC` S80I | 1,198 (93.2%) | 25 (0.5%) |
+### 5.2 Class imbalance
+21.6% resistant, 78.4% susceptible (about 3.6 susceptible strains per resistant one).
 
-These observations provide an important biological sanity check that the phenotype labels and genomic variants have been linked correctly.
+### 5.3 Large feature space
+15,346 candidate features for 5,946 strains, which leaves room to test how many are needed.
 
-### 5.2 Class Imbalance
+### 5.4 Missing genotypes
+Mean per-strain missing rate is 75.46% in resistant and 75.58% in susceptible strains. The difference is negligible.
 
-The dataset contains:
-
-- 21.6% resistant strains.
-- 78.4% susceptible strains.
-- Approximately 3.6 susceptible strains for every resistant strain.
-
-This imbalance will need to be considered during model training and evaluation in Phase 2.
-
-### 5.3 Large Feature Space
-
-The final dataset contains 15,346 candidate genomic features for 5,946 strains.
-
-This provides an opportunity to investigate whether a much smaller feature subset can achieve performance comparable to the full feature set.
-
-### 5.4 Missing Genotype Analysis
-
-Mean per-strain missing genotype rates:
-
-| Class | Mean Missing Rate |
-|---|---:|
-| Resistant | 75.46% |
-| Susceptible | 75.58% |
-
-The difference is negligible, suggesting that missingness is not substantially different between the two phenotype classes.
-
-### 5.5 Population Structure
-
-The TruncatedSVD projection indicates structure within the strain population.
-
-Since *E. coli* strains are genetically related, randomly splitting the dataset into training and testing sets could place closely related strains in both sets, potentially inflating model performance.
-
-Phase 2 will therefore require a lineage-aware evaluation strategy.
+### 5.5 Population structure
+The TruncatedSVD projection shows structure in the strain population. Because related strains can leak between a random train/test split, Phase 2 uses a lineage-aware split.
 
 ---
 
 ## 6. Scaling Decision
 
-**No feature scaling is applied.**
-
-All 15,346 features in the final dataset are binary presence/absence indicators (0 or 1).
-
-Applying standard scaling or normalization would not provide meaningful benefits for these features and could interfere with sparse matrix representation.
-
-The final feature matrix is stored in compressed sparse row (CSR) format.
-
-See `scaling_decision.txt` and `06_scaling_and_insights.ipynb` for the detailed decision and supporting analysis.
+**No feature scaling is applied.** All 15,346 features are binary (0/1). Scaling would not help and could interfere with the sparse representation. See `data/processed/scaling_decision.txt` and `06_scaling_and_insights.ipynb`.
 
 ---
 
-## 7. Repository Structure
+## 7. Phase 2: Modeling and Results
+
+### 7.1 Lineage-aware split
+
+To stop close relatives from appearing in both sets, strains were grouped into 20 genotype clusters using TruncatedSVD (50 components) and KMeans (k = 20, random_state = 42). The clusters are a proxy for lineages. No sequence types were assigned. A fixed 80/20 split was made with `StratifiedGroupKFold`.
+
+| Set | Strains | Resistant | Susceptible | Resistance rate | Clusters |
+|---|---:|---:|---:|---:|---:|
+| Train | 4,810 | 1,111 | 3,699 | 23.1% | 16 |
+| Test | 1,136 | 175 | 961 | 15.4% | 4 |
+
+No cluster appears in both sets (`data/processed/split.csv`). The test set has a lower resistant share than the full data, so a model guessing at random would score a PR-AUC of about **0.154** on it (not 0.216).
+
+### 7.2 Baselines on all 15,346 features
+
+All models were fitted on the training set only and scored on the held-out test set.
+
+| Model | Precision | Recall | F1 | ROC-AUC | PR-AUC | Train time |
+|---|---:|---:|---:|---:|---:|---:|
+| L1 Logistic Regression (SAGA, C = 1.0) | 0.9808 | 0.8743 | 0.9245 | 0.9775 | 0.9491 | 130.9 s |
+| Random Forest (300 trees, balanced) | 1.0000 | 0.0457 | 0.0874 | 0.9689 | 0.9125 | 3.0 s |
+| XGBoost (hist, scale_pos_weight = 3.33) | 0.9730 | 0.8229 | 0.8916 | 0.9787 | **0.9602** | 4.5 s |
+
+XGBoost has the best PR-AUC (0.9602), so the success target was set at 95% of it: **PR-AUC of at least 0.9122**.
+
+The Random Forest ranks strains well (ROC-AUC 0.9689) but its recall is only 0.0457 at the default 0.5 cutoff. That pattern points to a decision-threshold problem, not poor ranking. Its probabilities and threshold were not tuned.
+
+### 7.3 Feature-trimming sweep
+
+Features were ranked **on the training data only** with four methods: chi-squared (`chi2`), L1 logistic regression coefficients (`L1_coef`), Random Forest importance (`RF_imp`) and TruncatedSVD components (`SVD`). Test performance was recorded for k = 1, 2, 3, 5, 10, 20, 50, 100, 500 and 15,346 across three model families, giving **117 experiments** (`results/sweep_results.csv`).
+
+Chi-squared ranking with L1 logistic regression:
+
+| k features | ROC-AUC | PR-AUC | Meets 95% target (PR-AUC >= 0.9122)? |
+|---:|---:|---:|:---:|
+| 1 | 0.8973 | 0.8182 | No |
+| 2 | 0.9267 | 0.8896 | No |
+| **3** | **0.9778** | **0.9367** | **Yes** |
+| 5 | 0.9780 | 0.9401 | Yes |
+| 10 | 0.9780 | 0.9388 | Yes |
+| 20 | 0.9842 | 0.9520 | Yes |
+| 15,346 (no selection) | 0.9775 | 0.9491 | Reference |
+
+Precision, recall and F1 for every experiment are in `results/sweep_results.csv`. The plot is `images/phase2_feature_sweep_prauc.png`.
+
+### 7.4 The minimal 3-feature model
+
+The smallest feature set that reaches the target is **k = 3**: a 99.98% reduction from the 15,346 cleaned features (99.998% from the 166,538 raw ones).
+
+| Metric | Minimal 3-feature model |
+|---|---:|
+| Precision | 0.9750 |
+| Recall | 0.8914 |
+| F1 | 0.9313 |
+| ROC-AUC | 0.9778 |
+| PR-AUC | 0.9367 (97.55% of XGBoost's 0.9602) |
+
+The three features are the known quinolone-resistance mutations:
+
+| Rank | Variant ID | Gene | Protein change | Chi-squared | Resistant | Susceptible | Coefficient | Odds multiplier |
+|---|---|---|---|---:|---:|---:|---:|---:|
+| 1 | `LMHECDEF_01124:239` | *parC* | p.Ser80Ile | 3,406.27 | 93.16% | 0.54% | +3.1471 | about 23.3 |
+| 2 | `LMHECDEF_04343:259` | *gyrA* | p.Asp87Asn | 3,373.25 | 91.99% | 0.58% | +3.0189 | about 20.5 |
+| 3 | `LMHECDEF_04343:248` | *gyrA* | p.Ser83Leu | 2,629.31 | 97.90% | 6.29% | +2.9721 | about 19.5 |
+
+**The model in one line:**
+
+`log-odds of resistance = -3.789 + 3.1471 x (parC S80I) + 3.0189 x (gyrA D87N) + 2.9721 x (gyrA S83L)`
+
+| Mutations carried | Predicted resistance probability |
+|---|---:|
+| None | 2.2% |
+| *gyrA* S83L only | 30.6% |
+| All three | 99.5% |
+
+Each marker multiplies the odds of resistance by roughly 20 when the others are held fixed. The model is saved in `models/minimal_3feature_model.pkl`.
+
+**Notes on interpretation:**
+- The chi-squared ranking itself used no biological information. The Phase C prefilter, however, always kept the *gyrA* and *parC* loci, so the selection was not fully blind to biology.
+- Arcadia Science's own analysis of this dataset also reported these three markers (see Related Work), so we confirm and measure them and do not claim to have discovered them.
+
+### 7.5 Confusion matrices (held-out test set, N = 1,136)
+
+| Model | TN | FP | FN | TP | Precision | Recall | F1 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| L1 Logistic Regression (all 15,346) | 958 | 3 | 22 | 153 | 0.9808 | 0.8743 | 0.9245 |
+| Random Forest (all 15,346) | 961 | 0 | 167 | 8 | 1.0000 | 0.0457 | 0.0874 |
+| XGBoost (all 15,346) | 957 | 4 | 31 | 144 | 0.9730 | 0.8229 | 0.8916 |
+| **Minimal 3-feature model** | 957 | 4 | 19 | 156 | 0.9750 | 0.8914 | 0.9313 |
+
+The plot is `images/phase2_confusion_matrices.png`.
+
+### 7.6 Which model is best?
+
+- **Best PR-AUC:** XGBoost on all features (0.9602), then L1 logistic regression (0.9491), then the minimal model (0.9367) and the Random Forest (0.9125).
+- **Best F1 and recall:** the minimal 3-feature model (F1 0.9313, recall 0.8914). The difference is small: it catches 3 more resistant strains than the full logistic regression and 12 more than XGBoost, out of 175. With one test split and no confidence intervals, we treat it as comparable, not clearly better.
+- **Trade-off:** trimming 15,343 features costs about 0.024 of PR-AUC against XGBoost (0.9602 to 0.9367) and keeps similar precision and recall.
+
+---
+
+## 8. Error Analysis and Possible Improvements
+
+### Where the minimal model fails
+- It misses **19 of 175** resistant test strains (false negatives), and raises **4 false alarms** among 961 susceptible strains.
+- The causes of the 19 misses were **not analyzed**. Possible explanations, which we have not tested, are resistance from mechanisms that this variant table does not capture (for example efflux pumps or plasmid-borne genes), borderline lab results, and clusters that differ from the training clusters.
+- Test performance comes from one split with only **4 clusters**, so it may not carry over to other lineages.
+
+### What could be improved
+- Choose k with cross-validation inside the training set, and report the test set once.
+- Add confidence intervals (for example by bootstrapping test strains).
+- Tune the hyperparameters and the decision threshold, especially for the Random Forest.
+- Examine the false negatives (which markers they carry and which clusters they come from).
+- Use formal sequence types or a core-genome tree instead of KMeans clusters.
+- Validate on an independent *E. coli* collection.
+- Add gene presence/absence features for drugs where resistance is acquired through genes, and test other antibiotics.
+
+---
+
+## 9. Web Application
+
+**Code:** `app/app.py` (run from the repository root with `streamlit run app/app.py`; the root `app.py` is a wrapper).
+
+The app is a research prototype that demonstrates the result. It is **not a medical device**.
+
+**How the demo flows:**
+1. **Upload only:** the user uploads a DNA file (`.fasta`, `.fa`, `.fna`, `.txt`) from their computer.
+2. **Validity checks, one at a time:** FASTA header structure, nucleotide alphabet, sequence length, GC content, presence of *gyrA* and *parC* records, and an admission decision.
+3. **Run button:** draws the trimming funnel and the performance sweep step by step from `results/trimming_results.json`, then shows a live processing console.
+4. **Result views (buttons):** diagnostic call with probability, trimming funnel, codon inspection for the three markers, and model benchmark tables. A text report can be downloaded.
+
+**What it does and does not do:**
+- It reads the base at fixed positions of reference-coordinate *gyrA* and *parC* records and applies the saved 3-feature model. It does not align raw genome assemblies.
+- The trimming shown is the result of the training pipeline, replayed from the saved results. It is not recomputed on the uploaded file.
+- Short pauses are added to the checks and processing for presentation. They do not reflect compute time.
+- The files in `demo/` are synthetic demonstration sequences, not real isolates.
+
+**Theme:** the light theme is set in `.streamlit/config.toml`. Run the app from the folder that contains the `.streamlit` folder and restart it after changing the file.
+
+---
+
+## 10. Conclusion
+
+For ciprofloxacin in this dataset, three protein-changing mutations (*gyrA* S83L, *gyrA* D87N and *parC* S80I) carry almost all of the predictive signal. A logistic regression on those three features keeps 97.55% of the best full-feature model's PR-AUC on genotype clusters held out from training, with comparable precision and recall.
+
+In practice, this suggests a small targeted test could in principle replace whole-genome analysis for this drug. We did not test any such assay, and the result comes from one dataset, one antibiotic and one 4-cluster test set, so it needs independent validation before any clinical use.
+
+---
+
+## 11. Repository Structure
 
 ```text
 ecoli-amr-minimal-features/
 │
 ├── data/
-│   ├── ecoli_7000_amr/          # Raw dataset (not committed)
+│   ├── ecoli_7000_amr/          # RAW dataset (not committed, download from Zenodo)
 │   └── processed/               # Cleaned and processed data
 │
-├── notebooks/
+├── notebooks/                   # PHASE 1: notebooks 01-06, PHASE 2: notebooks 07-09
 │   ├── 01_label_cleaning.ipynb
 │   ├── 02_linking_and_antibiotic_selection.ipynb
 │   ├── 03_feature_matrix_from_vcf.ipynb
@@ -276,28 +342,30 @@ ecoli-amr-minimal-features/
 │   ├── 08_feature_selection.ipynb
 │   └── 09_results.ipynb
 │
-├── images/                      # EDA plots and Phase 2 visualizations
+├── images/                      # EDA plots and Phase 2 figures
 ├── results/
-│   ├── trimming_results.json    # Standardized Phase 2 schema and final features
-│   └── sweep_results.csv        # 117-experiment feature sweep records
+│   ├── trimming_results.json    # Standardized Phase 2 results (stages, sweep, final features)
+│   └── sweep_results.csv        # 117-experiment feature sweep
+├── models/                      # Exported minimal 3-feature model
 │
-├── phase_a_label_cleaning.py
+├── phase_a_label_cleaning.py            # PHASE 1 scripts
 ├── phase_b_linking_and_selection.py
 ├── phase_c_feature_matrix.py
 ├── phase_d1_maf_filter.py
 ├── phase_d2_duplicates.py
 ├── phase_d3_sample_qc.py
 ├── phase_d4_missingness.py
-├── phase2_step1_split.py
+├── phase2_step1_split.py                # PHASE 2 scripts
 ├── phase2_step2_sweep.py
-├── app/                         # Web application code (in its own directory)
-│   ├── app.py                   # Streamlit interactive DNA validation & trimming dashboard
-│   └── README.md                # Web app documentation and launch instructions
-├── app.py                       # Root entrypoint wrapper (runs app/app.py)
-├── demo/                        # Demonstration isolate files (FASTA DNA sequences and variant CSVs)
-├── models/                      # Exported minimal 3-feature model artifact
 │
-├── phase2_wip/                  # Early Phase 2 work (not part of Phase 1; used earlier antibiotic choice and is superseded)
+├── app/                         # WEBSITE: Streamlit app code
+│   ├── app.py
+│   └── README.md
+├── app.py                       # Root wrapper that runs app/app.py
+├── demo/                        # Synthetic demonstration files for the app
+├── .streamlit/config.toml       # Light theme for the app
+│
+├── phase2_wip/                  # Early Phase 2 work (superseded, used an earlier antibiotic choice)
 ├── INSIGHTS.md                  # Findings and research insights
 ├── requirements.txt
 └── README.md
@@ -305,158 +373,143 @@ ecoli-amr-minimal-features/
 
 ---
 
-## 8. Processed Data Files
+## 12. Processed Data and Result Files
 
-All cleaned outputs are stored in `data/processed/`.
+Cleaned outputs are in `data/processed/`. Files too large for GitHub are excluded and regenerated by the scripts.
 
 | File | Description |
 |---|---|
 | `amr_labels_clean.csv` | Cleaned phenotype labels |
-| `amr_labels_missing_phenotype.csv` | Records without usable phenotype labels |
+| `amr_labels_missing_phenotype.csv` | Records without a usable phenotype label |
 | `antibiotic_selection_stats.csv` | Antibiotic selection statistics |
-| `attrition_log.csv` | Label cleaning progress and counts |
-| `X_clean.npz` | Final sparse feature matrix (5,946 × 15,346) |
-| `features_clean.csv` | Descriptions of genomic variant features |
-| `samples_clean.csv` | Strain identifiers corresponding to matrix rows |
-| `labels_clean.csv` | Ciprofloxacin resistance labels (0/1) |
+| `attrition_log.csv` | Label cleaning counts |
+| `X_clean.npz` | Final sparse feature matrix (5,946 x 15,346) |
+| `features_clean.csv` | Descriptions of the variant features |
+| `samples_clean.csv` | Strain identifiers for the matrix rows |
+| `labels_clean.csv` | Ciprofloxacin labels (0/1) |
 | `feature_groups.csv` | Groups of identical columns merged into representatives |
-| `attrition_log_phase_d.csv` | Feature counts after cleaning stages |
+| `attrition_log_phase_d.csv` | Feature counts after each cleaning stage |
 | `maf_threshold_results.csv` | Feature counts at different frequency thresholds |
-| `sample_qc.csv` | Strain-level quality control results |
-| `strain_missing_stats.csv` | Missing genotype statistics |
-| `strain_outlier_flags.csv` | Strain-level outlier flags |
+| `sample_qc.csv`, `strain_missing_stats.csv`, `strain_outlier_flags.csv` | Strain-level quality control |
 | `scaling_decision.txt` | Explanation of the scaling decision |
-| `split.csv` | Lineage-aware 80/20 train/test partition (4,810 train, 1,136 test) |
+| `split.csv` | Lineage-aware 80/20 split (4,810 train, 1,136 test) |
 
-Files exceeding GitHub's tracking limits are excluded and regenerated through the processing scripts.
+Phase 2 outputs: `results/trimming_results.json`, `results/sweep_results.csv` and `models/minimal_3feature_model.pkl`.
 
 ---
 
-## 9. Visualizations
+## 13. Visualizations
 
-All generated plots are saved in the `images/` directory and are also available within the corresponding notebooks.
+All plots are in `images/` and are shown in the corresponding notebooks.
 
 | Visualization | Description |
 |---|---|
 | `label_attrition_waterfall.png` | Label records remaining after each cleaning stage |
 | `antibiotic_selection_scatter.png` | Genome-linked strains versus resistance rate across antibiotics |
-| `class_balance.png` | Resistant and susceptible strain distribution |
-| `variants_per_strain_hist.png` | Distribution of genomic variant counts per strain |
-| `variant_burden_boxplot.png` | Variant counts across resistance classes |
+| `class_balance.png` | Resistant and susceptible strain counts |
+| `variants_per_strain_hist.png` | Variant counts per strain |
+| `variant_burden_boxplot.png` | Variant counts by resistance class |
 | `missing_rate_by_label.png` | Missing genotype rates by phenotype |
-| `variant_frequency_spectrum.png` | Distribution of genomic variant frequencies |
-| `known_mutations_face_validity.png` | Known resistance mutation frequencies across classes |
+| `variant_frequency_spectrum.png` | Distribution of variant frequencies |
+| `known_mutations_face_validity.png` | Known resistance mutations in resistant versus susceptible strains |
 | `clustermap_top40.png` | Correlation structure of the 40 most frequent variants |
-| `svd_population_structure.png` | Two-dimensional projection of strain population structure |
+| `svd_population_structure.png` | Two-dimensional projection of population structure |
 | `metadata_resistance_trends.png` | Resistance trends across available metadata |
-| `phase2_confusion_matrices.png` | Out-of-sample confusion matrices for all baseline models and minimal model |
-| `phase2_baseline_comparison.png` | Baseline model discrimination metrics across all 15,346 features on the held-out test set |
-| `phase2_feature_sweep_prauc.png` | Test PR-AUC trajectory across selection methods (Chi2, L1, RF, SVD) as k sweeps from 1 to 15,346 |
-| `phase2_minimal_3features_carriers.png` | Carrier rates of the minimal 3 QRDR mutations in resistant vs. susceptible cohorts |
-| `phase2_feature_trimming_waterfall.png` | Log-scale feature reduction across pipeline stages (166,538 -> 15,896 -> 15,346 -> 3) |
+| `phase2_confusion_matrices.png` | Confusion matrices for the baselines and the minimal model |
+| `phase2_baseline_comparison.png` | Baseline metrics on the held-out test set |
+| `phase2_feature_sweep_prauc.png` | Test PR-AUC as k goes from 1 to 15,346, for each selection method |
+| `phase2_minimal_3features_carriers.png` | Carrier rates of the 3 selected mutations by class |
+| `phase2_feature_trimming_waterfall.png` | Feature count at each stage (166,538, 15,896, 15,346, 3), log scale |
 
 ---
 
-## 10. Limitations & Assumptions
+## 14. Limitations and Assumptions
 
-The following limitations and assumptions are important when interpreting the Phase 1 results:
+**Data and labels**
+- **Missing genotype = no variant.** Missing calls are treated as the absence of the alternate allele. This is supported by similar missing rates in both classes and by the known resistance sites, but may be wrong in low-coverage regions.
+- **Intermediate labels were excluded**, which loses some information near the breakpoints.
+- **MIC-only records were not converted** to labels.
+- **Laboratory variation:** labels come from many laboratories with different methods and standards.
+- **Rare variants:** the 1% frequency threshold removes rare variants that might still matter.
 
-- **Missing genotype assumption:** Missing genotype calls are treated as the absence of an alternate variant. This is supported by similar missingness rates across classes and observations at known resistance sites, but may be incorrect in low-coverage genomic regions.
-- **Intermediate labels:** Intermediate phenotype records were excluded, resulting in some information loss near susceptibility breakpoints.
-- **MIC measurements:** Records containing MIC values without categorical resistance labels were not converted because appropriate breakpoint tables were not incorporated.
-- **Laboratory variation:** Phenotype labels originate from different laboratories, which may use different testing methods and interpretive standards.
-- **Population structure:** Genetic similarities between strains can cause data leakage during random train/test splitting. A lineage-aware split is needed.
-- **Single antibiotic:** The current study focuses only on ciprofloxacin.
-- **Rare variants:** The 1% frequency threshold may remove rare variants that could still contribute to antibiotic resistance.
-- **Single split evaluation:** Phase 2 models were evaluated on a single 80/20 lineage-aware split. While groups were strictly segregated, full repeated outer cross-validation would provide tighter confidence bounds.
-- **Single antibiotic mechanism:** Ciprofloxacin resistance is predominantly driven by chromosomal point mutations in topoisomerases; findings do not generalize directly to drugs with plasmid-mediated resistance mechanisms (e.g. trimethoprim or aminoglycosides).
-- **Clonal structure approximation:** Lineage clusters were approximated using TruncatedSVD (50 components) and KMeans (k=20) rather than formal multi-locus sequence typing (MLST) or core-genome phylogenetic trees.
+**Modeling**
+- **No cross-validation or hyperparameter tuning** was run. Models used fixed settings (L1 logistic regression C = 1.0, Random Forest with 300 balanced trees, XGBoost with scale_pos_weight 3.33).
+- **k = 3 was chosen from test-set results** (the smallest k meeting the 95% PR-AUC target), so the reported test metrics are slightly optimistic.
+- **Single split and small test set:** one 80/20 split with 4 test clusters (175 resistant strains), and no confidence intervals.
+- **Clusters are an approximation:** lineages were approximated with TruncatedSVD (50 components) and KMeans (k = 20), not formal sequence types or a phylogenetic tree.
+- **Decision threshold:** results use the default 0.5 cutoff and were not tuned.
+
+**Scope**
+- **One antibiotic and one mechanism.** Ciprofloxacin resistance is largely driven by chromosomal point mutations in the topoisomerase genes. The findings do not transfer directly to drugs with plasmid-mediated resistance, such as trimethoprim or aminoglycosides.
+- **The web app is a prototype** that reads fixed positions in reference-style records. It is not a medical device.
 
 ---
 
-## 11. Setup & Reproduction
+## 15. Setup and Reproduction
 
 ### Prerequisites
-
-- Python
-- Git
+- Python and Git
 - Jupyter Notebook or VS Code
 - The Arcadia Science *E. coli* dataset
 
-### Step 1 — Clone the Repository
-
+### Step 1: Clone the repository
 ```bash
 git clone https://github.com/MURZ-CS/ecoli-amr-minimal-features.git
-
 cd ecoli-amr-minimal-features
 ```
 
-### Step 2 — Create a Virtual Environment
+### Step 2: Create a virtual environment
 
 **Windows (PowerShell):**
-
 ```powershell
 python -m venv venv
-
 venv\Scripts\Activate.ps1
 ```
 
 **Linux / macOS:**
-
 ```bash
 python -m venv venv
-
 source venv/bin/activate
 ```
 
-### Step 3 — Install Dependencies
-
+### Step 3: Install dependencies
 ```bash
 pip install -r requirements.txt
 ```
 
-### Step 4 — Download the Dataset
+### Step 4: Download the dataset
 
-The raw dataset is available on Zenodo:
-
-[Download Arcadia Science E. coli Dataset](https://zenodo.org/records/12692732)
-
-Extract the downloaded archive into the `data/` directory so that the resulting structure is:
+Download from [Zenodo](https://zenodo.org/records/12692732) (about 6.1 GB) and extract it into `data/` so that the result is:
 
 ```text
 data/
 └── ecoli_7000_amr/
 ```
 
-### Step 5 — Run the Processing Pipeline
-
-Run the following scripts in order. This is only necessary if the processed data is missing or needs to be regenerated.
+### Step 5: Run the pipeline (only if `data/processed/` is missing files)
 
 ```bash
+# Phase 1
 python phase_a_label_cleaning.py
-
 python phase_b_linking_and_selection.py
-
-python phase_c_feature_matrix.py
-
+python phase_c_feature_matrix.py          # parses the 315 MB VCF, takes several minutes
 python phase_d1_maf_filter.py
-
 python phase_d2_duplicates.py
-
 python phase_d3_sample_qc.py
-
 python phase_d4_missingness.py
+
+# Phase 2
+python phase2_step1_split.py
+python phase2_step2_sweep.py              # trains the baselines and runs the 117-experiment sweep
 ```
 
-The feature matrix construction stage processes the main VCF file and may take several minutes.
+The L1 logistic regression on all 15,346 features took about 131 seconds to train, so allow several minutes for the Phase 2 scripts.
 
-### Step 6 — Run the Notebooks
-
-Open the `notebooks/` directory and execute notebooks in the following order:
+### Step 6: Run the notebooks in order
 
 1. `01_label_cleaning.ipynb`
 2. `02_linking_and_antibiotic_selection.ipynb`
-3. `03_feature_matrix_from_vcf.ipynb`
+3. `03_feature_matrix_from_vcf.ipynb` (loads the precomputed matrix, it does not re-parse the VCF)
 4. `04_feature_cleaning_and_sample_qc.ipynb`
 5. `05_eda.ipynb`
 6. `06_scaling_and_insights.ipynb`
@@ -464,122 +517,32 @@ Open the `notebooks/` directory and execute notebooks in the following order:
 8. `08_feature_selection.ipynb`
 9. `09_results.ipynb`
 
-Notebooks 01, 02, 04, 05, 06, 07, 08, and 09 reproduce their computations using the saved data in seconds. Notebook 03 loads the precomputed feature matrix rather than parsing the 315 MB VCF again.
+### Step 7: Run the web app (locally)
 
-### Step 7 — Launch Interactive Trimming Dashboard (Optional)
+From the repository root:
 
-To interactively explore the genome trimming process, test isolate variant profiles, and view real-time QRDR mutation predictions:
+```bash
+streamlit run app/app.py
+```
 
-`ash
-streamlit run app.py
-`
-
-Sample demonstration isolate files with >1,200 variants are available in demo/ for upload and testing.
+Open the address that Streamlit prints (usually http://localhost:8501), then upload a file from `demo/`.
 
 ---
 
-## 12. Phase 2 — Minimal Feature AMR Modeling & Findings
-
-Phase 2 completed the machine-learning benchmark and systematic genomic feature trimming for ciprofloxacin resistance prediction in *E. coli*.
-
-### 12.1 Lineage-Aware Split Formulation
-To prevent clonal data leakage, isolates were clustered into 20 genetic groups using TruncatedSVD (50 components) and KMeans ($k=20$, random_state=42). A fixed 80/20 train/test split was established via `StratifiedGroupKFold`:
-- **Training Cohort:** 4,810 strains (1,111 Resistant, 3,699 Susceptible; resistance rate 23.10%)
-- **Testing Cohort:** 1,136 strains (175 Resistant, 961 Susceptible; resistance rate 15.40%)
-- **Lineage Segregation:** Exactly **0 overlapping groups** between train and test (`data/processed/split.csv`).
-
-### 12.2 Baseline Classifiers on All 15,346 Features
-All models were fitted strictly on the training partition and evaluated out-of-sample on the test partition:
-
-| Model Architecture | Precision | Recall | F1-Score | ROC-AUC | PR-AUC | Train Time |
-|---|---|---|---|---|---|---|
-| **L1 Logistic Regression (SAGA, C=1.0)** | 0.9808 | 0.8743 | 0.9245 | 0.9775 | 0.9491 | 130.9s |
-| **Random Forest (300 trees, balanced)** | 1.0000 | 0.0457 | 0.0874 | 0.9689 | 0.9125 | 3.0s |
-| **XGBoost (Hist, scale_pos_weight=3.33)** | 0.9730 | 0.8229 | 0.8916 | 0.9787 | **0.9602** | 4.5s |
-
-*Observation:* XGBoost delivered the highest PR-AUC (0.9602), setting the 95% retention target at **PR-AUC $\ge 0.9122$** ($0.95 \times 0.9602$).
-
-### 12.3 Systematic Feature Trimming Sweep
-We ranked features strictly on training data using:
-1. Univariate Chi-squared test (`chi2`)
-2. L1 Logistic Regression coefficients (`L1_coef`)
-3. Random Forest Gini importance (`RF_imp`)
-4. TruncatedSVD dense latent components (`SVD`)
-
-We evaluated test performance across cardinalities $k \in [1, 2, 3, 5, 10, 20, 50, 100, 500, 15346]$ (117 total experiments recorded in `results/sweep_results.csv`).
-
-| Method | $k$ Features | F1-Score | Precision | Recall | ROC-AUC | PR-AUC | Meets 95% Target? |
-|---|---|---|---|---|---|---|---|
-| Chi-squared | 1 | 0.8847 | 0.9859 | 0.8000 | 0.8973 | 0.8182 | No |
-| Chi-squared | 2 | 0.9150 | 0.9868 | 0.8571 | 0.9267 | 0.8896 | No |
-| **Chi-squared** | **3** | **0.9313** | **0.9810** | **0.8857** | **0.9778** | **0.9367** | **Yes (0.9367 >= 0.9122)** |
-| Chi-squared | 5 | 0.9313 | 0.9810 | 0.8857 | 0.9780 | 0.9401 | Yes |
-| Chi-squared | 10 | 0.9313 | 0.9810 | 0.8857 | 0.9780 | 0.9388 | Yes |
-| Chi-squared | 20 | 0.9313 | 0.9810 | 0.8857 | 0.9842 | 0.9520 | Yes |
-| Chi-squared | 15,346 | 0.9245 | 0.9808 | 0.8743 | 0.9775 | 0.9491 | Full model |
-
-### 12.4 The Minimal 3-Feature Set & Biological Interpretability
-The smallest feature set satisfying the 95% PR-AUC retention threshold is **$k = 3$ features**, achieving a **99.98% dimension reduction** while preserving **97.55%** of the full-model PR-AUC.
-
-All three features correspond directly to canonical Quinolone Resistance-Determining Region (QRDR) mutations:
-
-| Rank | Variant ID | Gene | Protein Change | Importance ($\chi^2$) | Resistant % ($N=1,286$) | Susceptible % ($N=4,660$) | Enrichment |
-|---|---|---|---|---|---|---|---|
-| **#1** | `LMHECDEF_01124:239` | `parC` | `p.Ser80Ile` | 3,406.27 | 93.16% | 0.54% | 172.5x |
-| **#2** | `LMHECDEF_04343:259` | `gyrA` | `p.Asp87Asn` | 3,373.25 | 91.99% | 0.58% | 158.6x |
-| **#3** | `LMHECDEF_04343:248` | `gyrA` | `p.Ser83Leu` | 2,629.31 | 97.90% | 6.29% | 15.6x |
-
-- **Confirmation:** All three canonical QRDR mutations (*gyrA* S83L, *gyrA* D87N, and *parC* S80I) were selected in the top 3 positions purely by data-driven ranking without manual biological pre-filtering.
-- **Exported Artifact:** Standardized results are persisted in `results/trimming_results.json` matching the required schema with full stage count consistency ($166,538 \to 15,896 \to 15,346 \to 3$).
-
-### 12.5 Confusion Matrices & Error Analysis (Held-Out Test Set, $N = 1,136$)
-Evaluation on 1,136 test isolates across 4 unseen genetic clusters (True Susceptible = 961, True Resistant = 175):
-
-| Model Architecture | True Negatives (TN) | False Positives (FP) | False Negatives (FN) | True Positives (TP) | Precision | Recall | F1-Score |
-|---|---|---|---|---|---|---|---|
-| **L1 Logistic Regression (All 15,346)** | 958 (84.3%) | 3 (0.3%) | 22 (1.9%) | 153 (13.5%) | 0.9808 | 0.8743 | 0.9245 |
-| **Random Forest (All 15,346)** | 961 (84.6%) | 0 (0.0%) | 167 (14.7%) | 8 (0.7%) | 1.0000 | 0.0457 | 0.0874 |
-| **XGBoost (Hist, SPW=3.33)** | 957 (84.2%) | 4 (0.4%) | 31 (2.7%) | 144 (12.7%) | 0.9730 | 0.8229 | 0.8916 |
-| **Minimal 3-Feature Model (parC+gyrA)** | **957 (84.2%)** | **4 (0.4%)** | **19 (1.7%)** | **156 (13.7%)** | **0.9750** | **0.8914** | **0.9313** |
-
-*Error Analysis:*
-- **False Negatives:** The 19 false negatives in the minimal model represent isolates where resistance is mediated by secondary or rare compensatory mechanisms (e.g., efflux pump overexpression such as *acrAB-tolC*, or plasmid-mediated quinolone resistance genes *qnr*).
-- **False Positives:** Only 4 false positives occur out of 961 susceptible strains (0.4%), demonstrating an ultra-low clinical false alarm rate.
-- **Minimal Model Superiority:** The 3-feature model achieves **higher recall (156 vs 153 or 144)** and **higher F1 (0.9313)** than the full-genome models because discarding 15,343 noisy passenger variants eliminates variance and prevents tree-based models from splitting on non-causal markers.
-
-See `images/phase2_confusion_matrices.png` for multi-panel confusion matrix plots.
-
-### 12.6 Interactive Web Application (`app/app.py`)
-A production-grade web application is provided in `app/app.py` allowing users to:
-1. **Upload DNA Sequence Files:** Ingest raw nucleotide FASTA files (`.fasta`, `.fa`, `.fna`, `.txt`) containing bacterial *gyrA* or *parC* sequences.
-2. **Automated Sequence Validation:** Validates IUPAC nucleotide alphabets, checks reading frame lengths, and computes GC content.
-3. **Simulate Trimming with Realistic Timing:** Progressively demonstrates genome trimming from 166,538 raw variant sites down to the 3 QRDR biomarkers (~2.4s execution time).
-4. **DNA Codon Mutation Inspection:** Visually aligns codons and highlights exact point mutations:
-   - `parC` codon 80: `AGC (Ser)` ➔ `ATC (Ile)`
-   - `gyrA` codon 87: `GAC (Asp)` ➔ `AAC (Asn)`
-   - `gyrA` codon 83: `TCG (Ser)` ➔ `TTG (Leu)`
-5. **Real-Time Prediction:** Instant Ciprofloxacin Resistant vs. Susceptible classification with risk percentage gauges and log-odds contributions.
-
-### 12.7 Project Conclusion & Practical Clinical Meaning
-1. **Overcoming the Curse of Dimensionality:** Whole-genome AMR diagnostics are historically hindered by the need to sequence and align millions of base pairs. This project proves that for ciprofloxacin in *E. coli*, **99.98% of the genomic feature space can be eliminated** with virtually zero loss in predictive power (retaining 97.55% of maximum full-model PR-AUC).
-2. **Transition from Expensive WGS to Rapid PCR:** A 3-marker panel (*parC* S80I, *gyrA* D87N, *gyrA* S83L) eliminates the requirement for high-throughput sequencing instruments and multi-hour bioinformatic pipelines. Clinicians can test these three targeted loci using low-cost multiplex PCR or targeted amplicon sequencing, delivering resistance predictions in under an hour rather than days.
-3. **Biological Face-Validity:** Purely algorithmic feature selection (Chi-squared and L1 regularization) without any prior biological knowledge successfully rediscovered the identical biochemical resistance determinants documented across decades of microbiology literature, demonstrating the power of machine learning in uncovering genuine causal mechanisms.
-
----
-
-## 13. References & Related Work
+## 16. References and Related Work
 
 1. **Wan et al. (2026).** *Utilizing whole genome sequencing data for machine learning driven prediction of antibiotic resistance in Escherichia coli.* Frontiers in Microbiology, 17, 1842717.  
-   [Read Research Paper](https://www.frontiersin.org/journals/microbiology/articles/10.3389/fmicb.2026.1842717/full)
+   [Read the paper](https://www.frontiersin.org/journals/microbiology/articles/10.3389/fmicb.2026.1842717/full)
 
-2. **Horvath et al. (2026).** *ReGAIN: a bioinformatics platform for assessing probabilistic co-occurrence between resistance genes in bacterial pathogens.* Bioinformatics, 42(7), btag505.  
-   [Read Research Paper](https://academic.oup.com/bioinformatics/article/42/7/btag505/8729053)
+2. **Bring Horvath et al. (2026).** *ReGAIN: a bioinformatics platform for assessing probabilistic co-occurrence between resistance genes in bacterial pathogens.* Bioinformatics, 42(7), btag505.  
+   [Read the paper](https://academic.oup.com/bioinformatics/article/42/7/btag505/8729053)
 
-3. **Mets & Morin (2024).** *Creating a 7,000 strains genotype-phenotype dataset of E. coli and antimicrobial resistance phenotypes.* Arcadia Science.  
-   [Access Dataset on Zenodo](https://doi.org/10.5281/zenodo.12692732)
+3. **Mets & Morin (2024).** *Creating a 7,000 strains genotype-phenotype dataset of E. coli and antimicrobial resistance phenotypes.* Arcadia Science / Zenodo.  
+   [Access the dataset](https://doi.org/10.5281/zenodo.12692732)
+
+**Related work.** Arcadia Science also analyzed this dataset (York et al., 2025, *Predicting antimicrobial resistance phenotypes across 7,000 E. coli genomes*, [link](https://research.arcadiascience.com/pub/result-ecoli-amr-popgen-genomic-prediction/release/3/)) and reported the same three ciprofloxacin markers. Our contribution is a systematic measurement of performance against the number of features, across several selection methods and model families, using a lineage-aware held-out test.
 
 ---
 
-**Project Repository:** [GitHub — ecoli-amr-minimal-features](https://github.com/MURZ-CS/ecoli-amr-minimal-features)
-
-**Dataset:** [Arcadia Science — E. coli Genotype-Phenotype Dataset](https://zenodo.org/records/12692732)
+**Project Repository:** [GitHub: ecoli-amr-minimal-features](https://github.com/MURZ-CS/ecoli-amr-minimal-features)  
+**Dataset:** [Arcadia Science: E. coli Genotype-Phenotype Dataset](https://zenodo.org/records/12692732)
